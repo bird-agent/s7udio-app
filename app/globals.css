@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background: #000;
+    color: #fff;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: #1f5bff;
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* Card hover overlay — funciona em hover (desktop) E active (mobile/touch) */
+  .card-overlay {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .group:hover .card-overlay,
+  .group:focus-visible .card-overlay,
+  .group:active .card-overlay,
+  .group.is-touched .card-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Cover image zoom sutil no hover */
+  .card-img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.4s ease;
+  }
+  .group:hover .card-img,
+  .group:active .card-img,
+  .group.is-touched .card-img {
+    transform: scale(1.03);
+    filter: brightness(0.7);
+  }
+}
