@@ -20,17 +20,18 @@ export function Footer() {
     >
       {/* CTA central (à la makemore.co) */}
       <section className="px-6 py-28 md:py-40 text-center">
-        <h2 className="text-4xl md:text-6xl font-medium tracking-tight text-[#AAAAAA] leading-[1.1]">
-          Tomamos um <span className="inline-block">☕</span> agora?
+        <h2 className="text-4xl md:text-6xl font-medium tracking-tight text-white leading-[1.05]">
+          Build a SaaS in your market.
         </h2>
-        <p className="mt-6 md:mt-8 text-base md:text-lg text-[#AAAAAA]/80 max-w-md mx-auto">
-          Vamos tomar um café e conversar sobre o seu próximo projeto
+        <p className="mt-6 md:mt-8 text-base md:text-lg text-[#AAAAAA] max-w-xl mx-auto leading-relaxed">
+          You bring the niche and the channel. We bring product, design and
+          technology. Recurring revenue, split and built together.
         </p>
         <Link
           href="/contact"
           className="mt-10 md:mt-12 inline-flex items-center justify-center rounded-full bg-accent px-8 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-white hover:text-bg transition-colors"
         >
-          Contate-nos
+          Start a conversation
         </Link>
       </section>
 
@@ -74,26 +75,26 @@ export function Footer() {
                 rel="noreferrer"
                 className="w-fit hover:text-accent transition-colors"
               >
-                Veja no mapa
+                View on map
               </a>
               <a
                 href={`mailto:${agency.email}`}
                 className="w-fit hover:text-accent transition-colors"
               >
-                Mande uma mensagem ✍🏻
+                Pitch a partnership
               </a>
             </div>
           </div>
 
-          {/* Col 2 — Navegação */}
-          <nav aria-label="Rodapé">
+          {/* Col 2 — Navigation */}
+          <nav aria-label="Footer">
             <ul className="space-y-2">
               <li>
                 <Link
                   href="/work"
                   className="hover:text-accent transition-colors"
                 >
-                  Projetos
+                  Method
                 </Link>
               </li>
               <li>
@@ -101,7 +102,7 @@ export function Footer() {
                   href="/contact"
                   className="hover:text-accent transition-colors"
                 >
-                  Contato
+                  Partnership
                 </Link>
               </li>
               <li>
@@ -111,7 +112,7 @@ export function Footer() {
                   rel="noreferrer"
                   className="hover:text-accent transition-colors"
                 >
-                  Agendar
+                  Book
                 </a>
               </li>
             </ul>

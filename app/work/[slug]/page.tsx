@@ -29,20 +29,16 @@ export default function CasePage({ params }: { params: { slug: string } }) {
         </h1>
 
         <div className="mt-12 space-y-6 text-white/80 leading-relaxed text-lg">
-          <p>
-            Trabalhamos com {item.client} para repensar a presença digital
-            da marca, do posicionamento ao produto final. O resultado traduz
-            uma trajetória rica em uma identidade contemporânea.
-          </p>
-          <p>
-            O projeto envolveu pesquisa, sistema visual, design de interface
-            e desenvolvimento — entregue em ciclos curtos junto com a equipe
-            interna do cliente.
-          </p>
+          {(item.body ?? [
+            `${item.client} is one of the pillars through which S7UDIO turns an expert's knowledge into scalable SaaS.`,
+            "The operation is built as a partnership — risk, decisions and recurring revenue shared from day one.",
+          ]).map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
         </div>
       </article>
 
-      {/* Próximo projeto */}
+      {/* Próximo pilar */}
       <Link
         href={`/work/${next.slug}`}
         className="group block relative w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden border-t border-line"
@@ -55,7 +51,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
           <p className="text-white/70 text-sm uppercase tracking-widest">
-            Próximo projeto
+            Next pillar
           </p>
           <h3 className="mt-4 text-4xl md:text-6xl font-semibold tracking-tight">
             {next.client}

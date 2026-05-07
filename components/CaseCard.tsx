@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useState, useRef } from "react";
 import type { Case } from "@/data/cases";
 
-export function CaseCard({ item }: { item: Case }) {
+export function CaseCard({ item, priority = false }: { item: Case; priority?: boolean }) {
   const [touched, setTouched] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -30,6 +30,7 @@ export function CaseCard({ item }: { item: Case }) {
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
           className="card-img object-cover"
+          priority={priority}
         />
 
         {/* Gradiente sutil só atrás do texto */}

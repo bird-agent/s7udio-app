@@ -1,7 +1,7 @@
 import { agency } from "@/data/agency";
 
 export const metadata = {
-  title: "Contato — Studio Norte",
+  title: "Partnership — S7UDIO",
 };
 
 type Item = {
@@ -15,33 +15,33 @@ type Item = {
 const items: Item[] = [
   {
     icon: CalendarIcon,
-    label: "Agendar reunião",
+    label: "Book a call",
     value: "",
-    hint: "30 min, sem compromisso",
+    hint: "30 min to understand the niche and the problem",
     href: agency.bookingUrl,
   },
   {
     icon: PersonIcon,
-    label: "Falar com alguém",
+    label: "Pitch the opportunity",
     value: "",
-    hint: "Conte sobre o projeto",
+    hint: "Tell us which market you own",
     href: `mailto:${agency.email}`,
   },
   {
     icon: WriteIcon,
-    label: "Mande um e-mail",
+    label: "Send an email",
     value: agency.email,
     href: `mailto:${agency.email}`,
   },
   {
     icon: PhoneIcon,
-    label: "Ligue",
+    label: "Call",
     value: agency.phone.display,
     href: agency.phone.href,
   },
   {
     icon: PinIcon,
-    label: "Venha tomar café",
+    label: "Visit the studio",
     value: `${agency.address.line1}, ${agency.address.line2}, ${agency.address.country}`,
     href: agency.mapsUrl,
   },
@@ -52,10 +52,11 @@ export default function ContactPage() {
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-24 md:py-0">
       <header className="w-full max-w-5xl mb-10 md:mb-14 text-center md:text-left">
         <h1 className="text-3xl md:text-5xl font-medium tracking-tight text-white leading-[1.05]">
-          Vamos conversar.
+          Let's build a SaaS together.
         </h1>
-        <p className="mt-3 md:mt-4 text-sm md:text-base text-[#AAAAAA] max-w-md mx-auto md:mx-0">
-          Escolha o canal que preferir — respondemos em até um dia útil.
+        <p className="mt-3 md:mt-4 text-sm md:text-base text-[#AAAAAA] max-w-xl mx-auto md:mx-0 leading-relaxed">
+          For experts who see a real problem in their own market and want to
+          turn it into a product. We reply within one business day.
         </p>
       </header>
 
@@ -120,7 +121,7 @@ export default function ContactPage() {
   );
 }
 
-/* ——— ícones inline (line, 1.5px) ——— */
+/* ——— inline icons (line, 1.5px) ——— */
 
 function CalendarIcon() {
   return (

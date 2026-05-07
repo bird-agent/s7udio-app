@@ -5,8 +5,9 @@ import { agency } from "@/data/agency";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${agency.name} — Sua agência digital`,
-  description: "Estúdio independente de design e tecnologia.",
+  title: `${agency.name} — SaaS built with experts`,
+  description:
+    "We turn expert knowledge into vertical SaaS. Long-term partnership, joint build, shared recurring revenue.",
 };
 
 export default function RootLayout({
@@ -15,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR">
+    <html lang="en" suppressHydrationWarning>
       <body className="bg-bg text-ink min-h-screen">
         <NavPill />
         {children}

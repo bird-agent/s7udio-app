@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/work", label: "Projetos" },
-  { href: "/contact", label: "Contato" },
+  { href: "/work", label: "Method" },
+  { href: "/contact", label: "Partnership" },
 ];
 
 export function NavPill() {
@@ -14,7 +14,7 @@ export function NavPill() {
   return (
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
       <nav
-        aria-label="Principal"
+        aria-label="Primary"
         className="flex items-center gap-1 h-16 rounded-full bg-black/70 backdrop-blur-md pl-2 pr-2 overflow-hidden text-[#AAAAAA] font-medium leading-8"
         style={{
           // Tokens extraídos do CSSViewer da Makemore (.navbar)

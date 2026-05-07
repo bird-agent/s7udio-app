@@ -2,7 +2,7 @@ import { CaseCard } from "@/components/CaseCard";
 import { cases } from "@/data/cases";
 
 export const metadata = {
-  title: "Projetos — Studio Norte",
+  title: "Method — S7UDIO",
 };
 
 export default function WorkPage() {
@@ -11,8 +11,8 @@ export default function WorkPage() {
     // Top padding suficiente pra nav pill flutuante não cobrir
     <div className="pt-24 px-2 md:px-3 pb-3">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">
-        {cases.map((c) => (
-          <CaseCard key={c.slug} item={c} />
+        {cases.map((c, i) => (
+          <CaseCard key={c.slug} item={c} priority={i < 2} />
         ))}
       </div>
     </div>

@@ -5,7 +5,7 @@ export const agency = {
   address: {
     line1: "Rua Voluntários da Pátria, 482",
     line2: "Botafogo, Rio de Janeiro",
-    country: "Brasil",
+    country: "Brazil",
   },
   bookingUrl: "https://cal.com/studioseven",
   mapsUrl: "https://maps.google.com/?q=Rua+Voluntarios+da+Patria+482+Rio",
