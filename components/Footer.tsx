@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LogoM } from "./LogoM";
 import { agency } from "@/data/agency";
 
 export function Footer() {
@@ -38,108 +37,112 @@ export function Footer() {
       {/* Divisor entre CTA e colunas */}
       <div className="border-t border-line" />
 
-      {/* Grid de colunas: marca | nav | (vazio) | copyright */}
-      <div className="max-w-7xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8 text-base">
-          {/* Col 1 — Marca + endereço + contato + atalhos */}
-          <div className="space-y-1">
-            <p>
-              {agency.name}
-              <sup className="text-[0.6em] ml-0.5 align-super">®</sup>
-            </p>
-            <p>{agency.address.line1}</p>
-            <p>{agency.address.line2}</p>
-            <p>{agency.address.country}</p>
+      {/* Stack centralizada (à la makemore.co) */}
+      <div className="mx-auto px-6 pt-16 md:pt-24 pb-8 text-center text-sm">
+        {/* Marca */}
+        <div className="space-y-1">
+          <p>
+            {agency.name}
+            <sup className="text-[0.7em] ml-0.2 align-super">®</sup>
+          </p>
+        </div>
 
-            <p className="pt-5">
-              <a
-                href={agency.phone.href}
+        {/* Contato */}
+        <div className="mt-8 space-y-1">
+          <p>
+            <a
+              href={agency.phone.href}
+              className="hover:text-accent transition-colors"
+            >
+              {agency.phone.display}
+            </a>
+          </p>
+          <p>
+            <a
+              href={`mailto:${agency.email}`}
+              className="hover:text-accent transition-colors"
+            >
+              {agency.email}
+            </a>
+          </p>
+        </div>
+
+        {/* Atalho */}
+        <div className="mt-8 space-y-1">
+          <p>
+            <a
+              href={`mailto:${agency.email}`}
+              className="hover:text-accent transition-colors"
+            >
+              Pitch a partnership
+            </a>
+          </p>
+        </div>
+
+        {/* Navegação */}
+        <nav aria-label="Footer" className="mt-10">
+          <ul className="space-y-2">
+            <li>
+              <Link
+                href="/work"
                 className="hover:text-accent transition-colors"
               >
-                {agency.phone.display}
-              </a>
-            </p>
-            <p>
-              <a
-                href={`mailto:${agency.email}`}
+                Our work
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
                 className="hover:text-accent transition-colors"
               >
-                {agency.email}
-              </a>
-            </p>
-
-            <div className="pt-5 flex flex-col gap-1">
+                Contact
+              </Link>
+            </li>
+            <li>
               <a
-                href={agency.mapsUrl}
+                href={agency.bookingUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-fit hover:text-accent transition-colors"
+                className="hover:text-accent transition-colors"
               >
-                View on map
+                Book
               </a>
-              <a
-                href={`mailto:${agency.email}`}
-                className="w-fit hover:text-accent transition-colors"
-              >
-                Pitch a partnership
-              </a>
-            </div>
-          </div>
+            </li>
+          </ul>
+        </nav>
 
-          {/* Col 2 — Navigation */}
-          <nav aria-label="Footer">
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/work"
-                  className="hover:text-accent transition-colors"
-                >
-                  Method
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-accent transition-colors"
-                >
-                  Partnership
-                </Link>
-              </li>
-              <li>
-                <a
-                  href={agency.bookingUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-accent transition-colors"
-                >
-                  Book
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Col 3 — espaço propositalmente vazio (igual ao gap visual da Makemore) */}
-          <div aria-hidden className="hidden md:block" />
-
-          {/* Col 4 — Copyright (à direita no desktop) */}
-          <div className="md:text-right space-y-1 opacity-80">
-            <p>
-              {year} © {agency.name}
-              <sup className="text-[0.7em] ml-0.5 align-super">®</sup>
-            </p>
-          </div>
-        </div>
+        {/* Copyright */}
+        <p className="mt-12 opacity-80">
+          {year} © {agency.name}
+          <sup className="text-[0.7em] ml-0.5 align-super">®</sup>
+        </p>
       </div>
 
-      {/* Watermark gigante — sangra nas laterais como na makemore.co */}
+      {/* Watermark gigante — preenche de ponta a ponta via SVG textLength */}
       <div className="overflow-hidden">
-        <p
+        <svg
           aria-hidden
-          className="select-none whitespace-nowrap font-semibold tracking-tight leading-none text-white/[0.06] -mb-[0.18em] px-4"
-          style={{ fontSize: "clamp(120px, 28vw, 520px)" }}
+          viewBox="0 0 100 30"
+          preserveAspectRatio="xMidYMid meet"
+          className="block w-full select-none -mb-[0.04em]"
         >
-          {watermark}
-        </p>
+          <text
+            x="50"
+            y="30"
+            textAnchor="middle"
+            textLength="100"
+            lengthAdjust="spacingAndGlyphs"
+            style={{
+              fontFamily: "inherit",
+              fontWeight: 600,
+              fontSize: "30px",
+              letterSpacing: "-0.04em",
+              fill: "rgb(255 255 255 / 0.06)",
+            }}
+          >
+            {watermark}
+          </text>
+        </svg>
       </div>
     </footer>
   );
