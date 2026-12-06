@@ -4,12 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const links = [
-  { href: "/work", label: "Our Work" },
-  { href: "/contact", label: "Contact" },
-];
+type NavLink = { href: string; label: string };
+type Logo = { src: string; alt: string };
 
-export function NavPill() {
+// Links and logo come from content/site.json (passed in by app/layout.tsx).
+export function NavPill({ links, logo }: { links: NavLink[]; logo: Logo }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -59,8 +58,8 @@ export function NavPill() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logos/svg-s7.svg"
-              alt="S7udio Seven"
+              src={logo.src}
+              alt={logo.alt}
               className="h-full w-full object-contain"
             />
           </Link>
@@ -91,8 +90,8 @@ export function NavPill() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logos/svg-s7.svg"
-              alt="S7udio Seven"
+              src={logo.src}
+              alt={logo.alt}
               className="h-16 w-16 object-contain"
             />
           </Link>
@@ -128,8 +127,8 @@ export function NavPill() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logos/svg-s7.svg"
-                alt="S7udio Seven"
+                src={logo.src}
+                alt={logo.alt}
                 className="h-24 w-24 object-contain"
               />
             </Link>

@@ -1,0 +1,10 @@
+{
+  "order": 20,
+  "title": "Product",
+  "tagline": "Vertical SaaS, deep, designed to retain.",
+  "cover": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=85&auto=format&fit=crop",
+  "body": [
+    "We build vertical software — focused on a specific niche, not generic platforms. Depth in the problem is what sustains retention.",
+    "Every product decision starts in the field. The expert validates what makes sense. The build responds with speed."
+  ]
+}

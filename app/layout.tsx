@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { NavPill } from "@/components/NavPill";
 import { Footer } from "@/components/Footer";
-import { agency } from "@/data/agency";
+import { getSite } from "@/lib/content";
 import "./globals.css";
 
+const site = getSite();
+
 export const metadata: Metadata = {
-  title: `${agency.name} — SaaS built with experts`,
-  description:
-    "We turn expert knowledge into vertical SaaS. Long-term partnership, joint build, shared recurring revenue.",
+  title: site.seo.title,
+  description: site.seo.description,
 };
 
 export default function RootLayout({
@@ -18,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-neutral-950 text-ink min-h-screen">
-        <NavPill />
+        <NavPill links={site.nav} logo={site.logo} />
         {children}
         <Footer />
       </body>

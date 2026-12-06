@@ -1,38 +1,48 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { cases } from "@/data/cases";
+import { getCase, getCases, getSite } from "@/lib/content";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return cases.map((c) => ({ slug: c.slug }));
+  return getCases().map((c) => ({ slug: c.slug }));
 }
 
-export default function CasePage({ params }: { params: { slug: string } }) {
-  const item = cases.find((c) => c.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const item = getCase((await params).slug);
+  return item ? { title: `${item.title} — ${getSite().name}`, description: item.tagline } : {};
+}
+
+export default async function CasePage({ params }: Props) {
+  const { slug } = await params;
+  const item = getCase(slug);
   if (!item) notFound();
 
+  const cases = getCases();
   const idx = cases.findIndex((c) => c.slug === item.slug);
   const next = cases[(idx + 1) % cases.length];
+  const { nextLabel } = getSite().caseDetail;
 
   return (
     <div className="pt-24">
       {/* Cover full-bleed */}
       <div className="relative w-full aspect-[16/9] md:aspect-[21/9]">
-        <Image src={item.cover} alt={item.client} fill priority className="object-cover" />
+        <Image src={item.cover} alt={item.coverAlt ?? item.title} fill priority className="object-cover" />
       </div>
 
       {/* Texto */}
       <article className="max-w-3xl mx-auto px-6 py-20 md:py-28">
         <p className="text-muted text-sm md:text-base">{item.tagline}</p>
         <h1 className="mt-3 text-4xl md:text-6xl font-semibold tracking-tight">
-          {item.client}
+          {item.title}
         </h1>
 
         <div className="mt-12 space-y-6 text-white/80 leading-relaxed text-lg">
-          {(item.body ?? [
-            `${item.client} is one of the pillars through which S7UDIO turns an expert's knowledge into scalable SaaS.`,
-            "The operation is built as a partnership — risk, decisions and recurring revenue shared from day one.",
-          ]).map((p, i) => (
+          {item.body.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
@@ -51,10 +61,10 @@ export default function CasePage({ params }: { params: { slug: string } }) {
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
           <p className="text-white/70 text-sm uppercase tracking-widest">
-            Next pillar
+            {nextLabel}
           </p>
           <h3 className="mt-4 text-4xl md:text-6xl font-semibold tracking-tight">
-            {next.client}
+            {next.title}
           </h3>
         </div>
       </Link>

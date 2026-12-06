@@ -1,11 +1,12 @@
 import { CaseCard } from "@/components/CaseCard";
-import { cases } from "@/data/cases";
+import { getCases, getSite } from "@/lib/content";
 
 export const metadata = {
-  title: "Method — S7UDIO",
+  title: getSite().work.metaTitle,
 };
 
 export default function WorkPage() {
+  const cases = getCases();
   return (
     <div className="pt-[60px] md:pt-24 px-2 md:px-3 pb-3">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">

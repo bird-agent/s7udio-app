@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { agency } from "@/data/agency";
+import { getSite } from "@/lib/content";
 
 export function Footer() {
+  const site = getSite();
   const year = new Date().getFullYear();
-  // "Studio Norte" -> "studionorte" para a watermark gigante
-  const watermark = agency.name;
+  const watermark = site.name;
 
   return (
     <footer
@@ -20,17 +20,16 @@ export function Footer() {
       {/* CTA central (à la makemore.co) */}
       <section className="px-6 py-28 md:py-40 text-center">
         <h2 className="text-4xl md:text-6xl font-medium tracking-tight text-white leading-[1.05]">
-          Build a SaaS in your market.
+          {site.footer.ctaTitle}
         </h2>
         <p className="mt-6 md:mt-8 text-base md:text-lg text-[#AAAAAA] max-w-xl mx-auto leading-relaxed">
-          You bring the niche and the channel. We bring product, design and
-          technology. Recurring revenue, split and built together.
+          {site.footer.ctaText}
         </p>
         <Link
-          href="/contact"
+          href={site.footer.ctaButton.href}
           className="mt-10 md:mt-12 inline-flex items-center justify-center rounded-full bg-accent px-8 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-white hover:text-bg transition-colors"
         >
-          Start a conversation
+          {site.footer.ctaButton.label}
         </Link>
       </section>
 
@@ -42,7 +41,7 @@ export function Footer() {
         {/* Marca */}
         <div className="space-y-1">
           <p>
-            {agency.name}
+            {site.name}
             <sup className="text-[0.7em] ml-0.2 align-super">®</sup>
           </p>
         </div>
@@ -51,18 +50,18 @@ export function Footer() {
         <div className="mt-8 space-y-1">
           <p>
             <a
-              href={agency.phone.href}
+              href={site.phone.href}
               className="hover:text-accent transition-colors"
             >
-              {agency.phone.display}
+              {site.phone.display}
             </a>
           </p>
           <p>
             <a
-              href={`mailto:${agency.email}`}
+              href={`mailto:${site.email}`}
               className="hover:text-accent transition-colors"
             >
-              {agency.email}
+              {site.email}
             </a>
           </p>
         </div>
@@ -71,10 +70,10 @@ export function Footer() {
         <div className="mt-8 space-y-1">
           <p>
             <a
-              href={`mailto:${agency.email}`}
+              href={`mailto:${site.email}`}
               className="hover:text-accent transition-colors"
             >
-              Pitch a partnership
+              {site.footer.pitchLabel}
             </a>
           </p>
         </div>
@@ -82,38 +81,36 @@ export function Footer() {
         {/* Navegação */}
         <nav aria-label="Footer" className="mt-10">
           <ul className="space-y-2">
-            <li>
-              <Link
-                href="/work"
-                className="hover:text-accent transition-colors"
-              >
-                Our work
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/contact"
-                className="hover:text-accent transition-colors"
-              >
-                Contact
-              </Link>
-            </li>
-            <li>
-              <a
-                href={agency.bookingUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-accent transition-colors"
-              >
-                Book
-              </a>
-            </li>
+            {site.footer.links.map((l) => {
+              const external = l.href.startsWith("http");
+              return (
+                <li key={l.href}>
+                  {external ? (
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-accent transition-colors"
+                    >
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={l.href}
+                      className="hover:text-accent transition-colors"
+                    >
+                      {l.label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         {/* Copyright */}
         <p className="mt-12 opacity-80">
-          {year} © {agency.name}
+          {year} © {site.name}
           <sup className="text-[0.7em] ml-0.5 align-super">®</sup>
         </p>
       </div>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef } from "react";
-import type { Case } from "@/data/cases";
+import type { Case } from "@/lib/content/schemas";
 
 export function CaseCard({ item, priority = false }: { item: Case; priority?: boolean }) {
   const [touched, setTouched] = useState(false);
@@ -21,12 +21,12 @@ export function CaseCard({ item, priority = false }: { item: Case; priority?: bo
       href={`/work/${item.slug}`}
       onTouchStart={handleTouchStart}
       className={`group relative block overflow-hidden bg-surface ${touched ? "is-touched" : ""}`}
-      aria-label={item.client}
+      aria-label={item.title}
     >
       <div className="relative aspect-[4/3] md:aspect-[3/2] w-full">
         <Image
           src={item.cover}
-          alt=""
+          alt={item.coverAlt ?? ""}
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
           className="card-img object-cover"
@@ -41,7 +41,7 @@ export function CaseCard({ item, priority = false }: { item: Case; priority?: bo
             {item.tagline}
           </p>
           <h3 className="mt-1.5 text-white font-semibold text-xl md:text-2xl tracking-tight">
-            {item.client}
+            {item.title}
           </h3>
         </div>
       </div>

@@ -1,0 +1,10 @@
+{
+  "order": 30,
+  "title": "Validation",
+  "tagline": "We build on problems already proven in the market.",
+  "cover": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1600&q=85&auto=format&fit=crop",
+  "body": [
+    "Nothing goes into the backlog before there's a real problem, with a customer willing to pay and a channel available to reach them.",
+    "Validation here isn't just research — it's having the people who live the problem designing the product alongside the people who'll build it."
+  ]
+}

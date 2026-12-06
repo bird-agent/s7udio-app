@@ -1,0 +1,8 @@
+{
+  "order": 130,
+  "title": "Short title",
+  "tagline": "One line shown above the title on the card.",
+  "cover": "/images/example-cover.webp",
+  "coverAlt": "Describe what the cover image shows",
+  "body": ["First paragraph of the detail page.", "Second paragraph."]
+}

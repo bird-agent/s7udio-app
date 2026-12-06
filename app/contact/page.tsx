@@ -1,7 +1,8 @@
-import { agency } from "@/data/agency";
+import { getSite } from "@/lib/content";
+import type { ContactCard, Site } from "@/lib/content/schemas";
 
 export const metadata = {
-  title: "Partnership — S7UDIO",
+  title: getSite().contact.metaTitle,
 };
 
 type Item = {
@@ -12,45 +13,43 @@ type Item = {
   href: string;
 };
 
-const items: Item[] = [
-  {
-    icon: CalendarIcon,
-    label: "Book a call",
-    value: "",
-    hint: "30 min to understand the niche and the problem",
-    href: agency.bookingUrl,
-  },
-  {
-    icon: PersonIcon,
-    label: "Pitch the opportunity",
-    value: "",
-    hint: "Tell us which market you own",
-    href: `mailto:${agency.email}`,
-  },
-  {
-    icon: WriteIcon,
-    label: "Send an email",
-    value: agency.email,
-    href: `mailto:${agency.email}`,
-  },
-  {
-    icon: PhoneIcon,
-    label: "Call",
-    value: agency.phone.display,
-    href: agency.phone.href,
-  },
-];
+const icons: Record<ContactCard["icon"], () => JSX.Element> = {
+  calendar: CalendarIcon,
+  person: PersonIcon,
+  write: WriteIcon,
+  phone: PhoneIcon,
+};
+
+// Cards come from content/site.json → contact.cards. The action decides where
+// the card links to; a hint replaces the shown value (email/phone).
+function toItem(card: ContactCard, site: Site): Item {
+  const target = {
+    booking: { href: site.bookingUrl, value: "" },
+    email: { href: `mailto:${site.email}`, value: site.email },
+    phone: { href: site.phone.href, value: site.phone.display },
+    link: { href: card.href ?? "", value: "" },
+  }[card.action];
+  return {
+    icon: icons[card.icon],
+    label: card.label,
+    value: card.hint ? "" : target.value,
+    hint: card.hint,
+    href: target.href,
+  };
+}
 
 export default function ContactPage() {
+  const site = getSite();
+  const items = site.contact.cards.map((c) => toItem(c, site));
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-24 md:py-0">
       <header className="w-full max-w-5xl mb-10 md:mb-14 text-center md:text-left">
         <h1 className="text-3xl md:text-5xl font-medium tracking-tight text-white leading-[1.05]">
-          Let's build a SaaS together.
+          {site.contact.heading}
         </h1>
         <p className="mt-3 md:mt-4 text-sm md:text-base text-[#AAAAAA] max-w-xl mx-auto md:mx-0 leading-relaxed">
-          For experts who see a real problem in their own market and want to
-          turn it into a product. We reply within one business day.
+          {site.contact.intro}
         </p>
       </header>
 

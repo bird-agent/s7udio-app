@@ -1,0 +1,10 @@
+{
+  "order": 80,
+  "title": "Design",
+  "tagline": "Interfaces that strip friction out of adoption.",
+  "cover": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1600&q=85&auto=format&fit=crop",
+  "body": [
+    "In vertical SaaS, design is onboarding. And onboarding is retention. The product communicates value on the first screen, or the user doesn't come back.",
+    "No flourish, no noise. Every element answers a concrete decision about how the user moves forward."
+  ]
+}

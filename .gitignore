@@ -5,3 +5,6 @@ out
 .DS_Store
 *.log
 .claude/settings.local.json
+
+# images received from clients before conversion (npm run images)
+inbox/

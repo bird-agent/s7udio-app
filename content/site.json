@@ -1,0 +1,39 @@
+{
+  "name": "S7UDIO",
+  "logo": { "src": "/logos/svg-s7.svg", "alt": "S7udio Seven" },
+  "seo": {
+    "title": "S7UDIO — SaaS built with experts",
+    "description": "We turn expert knowledge into vertical SaaS. Long-term partnership, joint build, shared recurring revenue."
+  },
+  "email": "hello@studioseven.co",
+  "phone": { "display": "+55 21 9 995890014", "href": "tel:+5521995890014" },
+  "bookingUrl": "https://cal.com/studioseven",
+  "nav": [
+    { "label": "Our Work", "href": "/work" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "work": { "metaTitle": "Method — S7UDIO" },
+  "caseDetail": { "nextLabel": "Next pillar" },
+  "contact": {
+    "metaTitle": "Partnership — S7UDIO",
+    "heading": "Let's build a SaaS together.",
+    "intro": "For experts who see a real problem in their own market and want to turn it into a product. We reply within one business day.",
+    "cards": [
+      { "icon": "calendar", "label": "Book a call", "action": "booking", "hint": "30 min to understand the niche and the problem" },
+      { "icon": "person", "label": "Pitch the opportunity", "action": "email", "hint": "Tell us which market you own" },
+      { "icon": "write", "label": "Send an email", "action": "email" },
+      { "icon": "phone", "label": "Call", "action": "phone" }
+    ]
+  },
+  "footer": {
+    "ctaTitle": "Build a SaaS in your market.",
+    "ctaText": "You bring the niche and the channel. We bring product, design and technology. Recurring revenue, split and built together.",
+    "ctaButton": { "label": "Start a conversation", "href": "/contact" },
+    "pitchLabel": "Pitch a partnership",
+    "links": [
+      { "label": "Our work", "href": "/work" },
+      { "label": "Contact", "href": "/contact" },
+      { "label": "Book", "href": "https://cal.com/studioseven" }
+    ]
+  }
+}

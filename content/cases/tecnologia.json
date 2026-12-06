@@ -1,0 +1,10 @@
+{
+  "order": 70,
+  "title": "Technology",
+  "tagline": "Modern stack, pragmatic decisions, a base that scales.",
+  "cover": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=85&auto=format&fit=crop",
+  "body": [
+    "A stack chosen to iterate fast without compromising the foundation. No rewrites in three years.",
+    "Engineering serves validation. Every technical decision is judged by its impact on time-to-next-market-signal."
+  ]
+}

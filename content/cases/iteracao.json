@@ -1,0 +1,10 @@
+{
+  "order": 100,
+  "title": "Iteration",
+  "tagline": "Short cycles, decisions grounded in real usage.",
+  "cover": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1600&q=85&auto=format&fit=crop",
+  "body": [
+    "Every release is an answer to a concrete question. No big bets, no rigid roadmaps.",
+    "Speed isn't improvisation — it's the effect of knowing exactly what the next question to answer is."
+  ]
+}
