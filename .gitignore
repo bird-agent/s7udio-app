@@ -8,3 +8,4 @@ out
 
 # images received from clients before conversion (npm run images)
 inbox/
+next-env.d.ts
