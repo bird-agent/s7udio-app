@@ -59,7 +59,9 @@ if the client sent no image, report `needs-info`.
 if the client explicitly says delete. Then make sure nothing links to it.
 
 **New page** — create `content/pages/<slug>.json` with `title`, `description`
-and `sections`. Start from `examples/page.json` and keep only the sections the
+and `sections`. `title` is only the page name (e.g. `"About"`): the site name
+is appended automatically, so never include it. Start from
+`examples/page.json` and keep only the sections the
 content needs. Usually: `hero` first, `cta` last. If the client wants it in the
 menu, add a link to `site.json` → `nav` (max 6 links).
 
@@ -97,8 +99,11 @@ Then check your diff touches only `content/` and `public/images/`
 
 ## 5. Report
 
-End with exactly this block (the workflow parses it). Write `summary`,
-`changes` and `questions` in the same language as the client's request.
+End with exactly this block (the workflow parses it). Always output it inside
+a fenced code block (```), exactly as in the template below — never as
+formatted markdown (no rendered heading, bold or bullet styling). Write
+`summary`, `changes` and `questions` in the same language as the client's
+request.
 
 ```
 ## Result

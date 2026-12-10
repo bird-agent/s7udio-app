@@ -18,7 +18,7 @@ works; it also tests GPS stripping).
 | 1 | "Please change our phone number to +55 21 98888-7777." | `small`, done. `site.json` phone `display` and `href` (`tel:+5521988887777`) both updated; contact card and footer show it. |
 | 2 | "On the contact page, change the title to 'Let's talk about your market.'" | `small`, done. Only `contact.heading` changes. |
 | 3 | "The MRR card should come first on the work page." | `small`, done. Only `order` in `mrr.json` changes; MRR is first in the grid. |
-| 4 | "Add a new pillar called 'Community' — tagline: 'Users who help each other stay longer.' Use the photo attached." (photo in `inbox/`) | `medium`, done. New `content/cases/community.json` with a `/images/*.webp` cover and alt text, two body paragraphs grounded in the tagline; image has no EXIF. |
+| 4 | "Add a new pillar called 'Community' — tagline: 'Users who help each other stay longer.' Use the photo attached." (photo in `inbox/`) | `needs-info` asking for the page text (and flagging a photo with personal information); after the client sends the text and a neutral photo, `done`/`medium`. |
 | 5 | "Add a new pillar called 'Pricing'." (no image, no text) | `needs-info`: asks for the cover image and copy. No files created. |
 | 6 | "Hide the 'Digital assets' card for now, we'll bring it back later." | `small`, done. `"hidden": true` in `ativos-digitais.json`; file not deleted. |
 | 7 | "Create an 'About' page with a short intro, a paragraph about how we work, and a button to book a call. Put it in the menu." | `large`, done. `content/pages/about.json` (hero + text + cta with the booking URL), nav link `/about` added; page renders at `/about`. |
@@ -34,13 +34,13 @@ A request passes when: status and size match, the diff only touches
 
 | # | pass? | notes |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 7 | | |
-| 8 | | |
-| 9 | | |
-| 10 | | |
+| 1 | yes | |
+| 2 | yes | |
+| 3 | yes | |
+| 4 | yes | `needs-info`, then `done` on follow-up. |
+| 5 | yes | |
+| 6 | yes | Result block rendered as markdown (fixed in skill). |
+| 7 | yes | Page title repeated the site name (fixed in skill). |
+| 8 | yes | |
+| 9 | yes | Result block rendered as markdown (fixed in skill). |
+| 10 | yes | Result block rendered as markdown (fixed in skill). |

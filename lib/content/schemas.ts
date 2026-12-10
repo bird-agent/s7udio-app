@@ -146,7 +146,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
 ]);
 
 export const pageSchema = z.strictObject({
-  title: text(70),
+  title: text(70), // Page name only (e.g. "About"); the site name is appended automatically, so never include it.
   description: text(200),
   hidden: z.boolean().optional(), // true = not published. Nav links live in site.json "nav".
   sections: z.array(sectionSchema).min(1).max(30),
