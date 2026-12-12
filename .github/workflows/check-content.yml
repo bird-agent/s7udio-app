@@ -1,0 +1,40 @@
+name: check-content
+
+# Runs on every pull request. Never use pull_request_target here: this repo is
+# public and the job runs code from the pull request.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-content-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # check:paths compares against origin/main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Runs `npm run validate` first (prebuild), then `next build`.
+      - run: npm run build
+
+      # Content agent branches may only touch content/ and public/images/.
+      # Developer pull requests (other branches) skip this step.
+      - name: Check changed paths
+        if: startsWith(github.head_ref, 'content/')
+        run: npm run check:paths -- origin/main
