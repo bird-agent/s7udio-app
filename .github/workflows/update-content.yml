@@ -21,7 +21,7 @@ on:
 permissions:
   contents: read
   issues: read
-  id-token: write # Workload Identity Federation with the Claude API
+  id-token: write # Workload Identity Federation with the Claude API (commented out below)
 
 concurrency:
   group: update-content-${{ inputs.issue_number }}
@@ -106,14 +106,19 @@ jobs:
       - name: Run the content agent
         id: agent
         continue-on-error: true
-        # The federated Claude API token lasts 10 minutes.
+        # Keeps runs short (the federated token below lasts 10 minutes).
         timeout-minutes: 10
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_federation_rule_id: fdrl_014UvFTjhLXibJ3ESBYxy7yC
-          anthropic_organization_id: 13e170d3-cb25-44d5-8479-95a5c22f0d63
-          anthropic_service_account_id: svac_0189qMwSXj67jxo5CM3gW7hi
-          anthropic_workspace_id: wrkspc_014M7FVW5GbernSoaHrHivGe
+          # Temporary: Gabriel's Claude Max subscription (token from
+          # `claude setup-token`, stored as a GitHub Secret).
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # To go back to the API organization (paid with purchased credits),
+          # delete the line above and uncomment these four:
+          # anthropic_federation_rule_id: fdrl_014UvFTjhLXibJ3ESBYxy7yC
+          # anthropic_organization_id: 13e170d3-cb25-44d5-8479-95a5c22f0d63
+          # anthropic_service_account_id: svac_0189qMwSXj67jxo5CM3gW7hi
+          # anthropic_workspace_id: wrkspc_014M7FVW5GbernSoaHrHivGe
           # Read-only token (job permissions above). The agent cannot push.
           github_token: ${{ secrets.GITHUB_TOKEN }}
           display_report: "false"
@@ -138,6 +143,16 @@ jobs:
             --max-turns 30
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run validate),Bash(npm run build),Bash(npm run images:*)"
             --json-schema '{"type":"object","properties":{"status":{"type":"string","enum":["done","needs-info","out-of-scope"]},"size":{"type":"string","enum":["small","medium","large","out-of-scope"]},"summary":{"type":"string"},"changes":{"type":"array","items":{"type":"string"}},"out_of_scope":{"type":"array","items":{"type":"string"}},"questions":{"type":"array","items":{"type":"string"}}},"required":["status","size","summary","changes","out_of_scope","questions"],"additionalProperties":false}'
+
+      - name: Show the agent's error
+        if: steps.agent.outcome == 'failure'
+        env:
+          EXEC_FILE: ${{ steps.agent.outputs.execution_file }}
+        run: |
+          f="${EXEC_FILE:-$RUNNER_TEMP/claude-execution-output.json}"
+          [ -f "$f" ] || { echo "No execution file at $f"; exit 0; }
+          jq -r '.[] | select(.type == "result") | (.result // .errors // "no result text") | tostring' "$f" | head -c 2000
+          echo
 
       - name: Read the agent's Result
         id: result
