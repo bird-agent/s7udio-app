@@ -139,6 +139,16 @@ jobs:
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run validate),Bash(npm run build),Bash(npm run images:*)"
             --json-schema '{"type":"object","properties":{"status":{"type":"string","enum":["done","needs-info","out-of-scope"]},"size":{"type":"string","enum":["small","medium","large","out-of-scope"]},"summary":{"type":"string"},"changes":{"type":"array","items":{"type":"string"}},"out_of_scope":{"type":"array","items":{"type":"string"}},"questions":{"type":"array","items":{"type":"string"}}},"required":["status","size","summary","changes","out_of_scope","questions"],"additionalProperties":false}'
 
+      - name: Show the agent's error
+        if: steps.agent.outcome == 'failure'
+        env:
+          EXEC_FILE: ${{ steps.agent.outputs.execution_file }}
+        run: |
+          f="${EXEC_FILE:-$RUNNER_TEMP/claude-execution-output.json}"
+          [ -f "$f" ] || { echo "No execution file at $f"; exit 0; }
+          jq -r '.[] | select(.type == "result") | (.result // .errors // "no result text") | tostring' "$f" | head -c 2000
+          echo
+
       - name: Read the agent's Result
         id: result
         env:
