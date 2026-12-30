@@ -11,13 +11,12 @@
 
 ## Onde estou
 
-- **Modo equipe:** estrutura montada na branch `chore/ai-dev-setup`. Próximo passo: proteger a `main` e mergear o PR do setup.
+- **Modo equipe:** estrutura montada na branch `chore/ai-dev-setup`. `main` protegida. Próximo passo: mergear o PR do setup.
 - **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. Próximo passo: definir as subpáginas que faltam.
 - **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch`. Próximo passo: definir a próxima fase.
 
 ## Modo equipe: entrada em operação
 
-- [ ] **(humano)** Proteger a `main` (passo a passo em `docs/equipe.md`). Vem antes de tudo: é a trava do modo equipe.
 - [ ] **(humano)** Mergear o PR do setup. Numa sessão nova na raiz do repo, conferir em `/agents` que aparecem `code-reviewer`, `planner` e `designer`, e em `/permissions` que o `deny` está lá.
 - [ ] **(humano)** Depois do merge, rodar o `update-content` numa issue de teste, para provar que o agente de conteúdo não mudou de comportamento.
 - [ ] **(humano)** Instalar o app do Claude no GitHub só neste repositório, criar o projeto no Claude Projects e colar os textos de `docs/equipe.md`.

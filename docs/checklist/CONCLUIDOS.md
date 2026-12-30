@@ -10,3 +10,7 @@ Os itens anteriores a 28/12/2026 não vieram de um CHECKLIST: foram reconstruíd
 - [x] Dez pedidos de teste do agente aprovados e skill ajustada (`bb16ad4`, 10/12/2026; resultado em `docs/agent-test-requests.md`)
 - [x] Fase 2: workflows `update-content` e `check-content` (PR #1, 12/12/2026)
 - [x] Agente do CI rodando por assinatura, em caráter temporário, com o erro do agente visível no log (PR #4, 12/12/2026)
+
+## Modo equipe: entrada em operação
+
+- [x] **(humano)** Proteger a `main` (passo a passo em `docs/equipe.md`). Vem antes de tudo: é a trava do modo equipe.

@@ -8,7 +8,7 @@ Em conflito com uma skill ou com o restante do `CLAUDE.md`, vale este arquivo.
 
 - O humano decide; o agente prova. Tarefa com critérios e risco R0/R1 é o plano já aprovado. O PR é o ponto de conferência.
 - O agente nunca faz merge, nunca envia para a `main`, nunca faz force push e nunca decide nada R2/R3.
-- **Onde está a trava.** Nas threads da nuvem o `permissions.deny` do `settings.json` não é aplicado. A trava é a proteção da `main` com o check `check` obrigatório, que barra push direto, force push e merge com o CI vermelho. Ela **não** barra o merge de um PR verde: com 0 aprovações exigidas, "nunca faça merge" é instrução, e vale do mesmo jeito. Enquanto a proteção não estiver ligada (ver `CHECKLIST.md`), nem a parte que ela barra tem trava.
+- **Onde está a trava.** Nas threads da nuvem o `permissions.deny` do `settings.json` não é aplicado. A trava é a proteção da `main` com o check `check` obrigatório, que barra push direto, force push e merge com o CI vermelho. Ela **não** barra o merge de um PR verde: com 0 aprovações exigidas, "nunca faça merge" é instrução, e vale do mesmo jeito. A proteção está ligada desde 30/12/2026 (ruleset `main`, descrito em `docs/equipe.md`).
 
 ## Risco
 

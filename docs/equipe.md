@@ -8,6 +8,8 @@ O Claude Projects está em beta público. Antes de montar, confira em https://co
 
 É a trava de verdade deste modo: nas threads da nuvem, o `permissions.deny` do repositório não é aplicado.
 
+**Ligada em 30/12/2026**, no ruleset `main`. O passo a passo fica como referência para conferir ou refazer.
+
 No GitHub, em **Settings → Rules → Rulesets → New branch ruleset** (os nomes das opções podem variar):
 
 1. Nome: `main`. Enforcement status: **Active**.

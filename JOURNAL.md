@@ -6,6 +6,25 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 30/12/2026 — Proteção da `main` (`chore/ai-dev-setup`)
+
+**O que foi feito.** Criado no GitHub o ruleset `main`: PR obrigatório com 0 aprovações, check `check` obrigatório, sem force push, sem exclusão da branch e sem exceções. Criado pela API, com autorização do dono, antes do push do setup.
+
+**Decisões**
+
+- **Check preso ao GitHub Actions.** A regra exige o `check` vindo do app do GitHub Actions, para outro app não satisfazer a exigência com um check de mesmo nome.
+- **Branch não precisa estar atualizada com a `main` para o merge.** Exigir isso obrigaria a refazer o CI de cada PR a cada merge, sem ganho com um mantenedor só. Risco aceito: dois PRs verdes podem quebrar juntos.
+- **0 aprovações,** pelo motivo registrado em `docs/equipe.md`.
+
+**Descobertas**
+
+- O GitHub liga sozinho o `require_extra_approval_for_unattributed_changes`. Pela documentação, vale só para PR aberto pelo Copilot e não tem efeito com 0 aprovações. Rever se um dia a regra passar a exigir 1.
+
+**Verificação**
+
+- Regras efetivas lidas pela API: as quatro ativas na `main` e nenhuma numa branch `content/`, então o push do agente de conteúdo não é afetado.
+- **Não verificado:** a recusa real de um push direto na `main`. Não foi tentada.
+
 ## 28/12/2026 — Estrutura de desenvolvimento com IA (`chore/ai-dev-setup`)
 
 **O que foi feito.** Montagem da estrutura do guia AI-DEV-SETUP v4. Cenário: brownfield com IA parcial. O repo já tinha o `CLAUDE.md`, a skill `update-content` e os dois workflows do agente de conteúdo; faltava todo o método de desenvolvimento. Entraram o `xp-cycle`, as skills `new-feature` e `my-verify`, quatro regras em `.claude/rules/`, os subagents `code-reviewer`, `planner` e `designer`, o `permissions.deny`, o template de spec, o template de PR, este par CHECKLIST/JOURNAL e `docs/equipe.md`.
