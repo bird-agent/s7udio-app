@@ -1,0 +1,79 @@
+# JOURNAL — s7udio-app
+
+História datada do projeto, mais recente no topo, só acréscimo. O estado atual fica no `CHECKLIST.md`; este arquivo responde "por que essa decisão foi tomada?".
+
+Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e as alternativas rejeitadas, e a verificação real. Repositório público: nada de nome de cliente, valor, credencial, dado pessoal ou caminho de máquina.
+
+---
+
+## 30/12/2026 — Proteção da `main` (`chore/ai-dev-setup`)
+
+**O que foi feito.** Criado no GitHub o ruleset `main`: PR obrigatório com 0 aprovações, check `check` obrigatório, sem force push, sem exclusão da branch e sem exceções. Criado pela API, com autorização do dono, antes do push do setup.
+
+**Decisões**
+
+- **Check preso ao GitHub Actions.** A regra exige o `check` vindo do app do GitHub Actions, para outro app não satisfazer a exigência com um check de mesmo nome.
+- **Branch não precisa estar atualizada com a `main` para o merge.** Exigir isso obrigaria a refazer o CI de cada PR a cada merge, sem ganho com um mantenedor só. Risco aceito: dois PRs verdes podem quebrar juntos.
+- **0 aprovações,** pelo motivo registrado em `docs/equipe.md`.
+
+**Descobertas**
+
+- O GitHub liga sozinho o `require_extra_approval_for_unattributed_changes`. Pela documentação, vale só para PR aberto pelo Copilot e não tem efeito com 0 aprovações. Rever se um dia a regra passar a exigir 1.
+
+**Verificação**
+
+- Regras efetivas lidas pela API: as quatro ativas na `main` e nenhuma numa branch `content/`, então o push do agente de conteúdo não é afetado.
+- **Não verificado:** a recusa real de um push direto na `main`. Não foi tentada.
+
+## 28/12/2026 — Estrutura de desenvolvimento com IA (`chore/ai-dev-setup`)
+
+**O que foi feito.** Montagem da estrutura do guia AI-DEV-SETUP v4. Cenário: brownfield com IA parcial. O repo já tinha o `CLAUDE.md`, a skill `update-content` e os dois workflows do agente de conteúdo; faltava todo o método de desenvolvimento. Entraram o `xp-cycle`, as skills `new-feature` e `my-verify`, quatro regras em `.claude/rules/`, os subagents `code-reviewer`, `planner` e `designer`, o `permissions.deny`, o template de spec, o template de PR, este par CHECKLIST/JOURNAL e `docs/equipe.md`.
+
+**Decisões**
+
+- **Modos de trabalho: par e equipe.** O modo autônomo ficou de fora porque exige testes automatizados, que o projeto não tem. O modo equipe aceita repo sem suíte, limitado a página, conteúdo e imagem.
+- **Verificação pela estratégia "página".** Critérios antes do código; depois, build verde, links, capturas em 390 px e 1440 px, texto alternativo e console. Rejeitado por ora: instalar um framework de teste junto com o setup (dependência nova e um passo a mais no CI). A decisão ficou aberta no CHECKLIST.
+- **Rota leve para o porquê das decisões:** este JOURNAL e a gaveta "Dívidas arquiteturais" do CHECKLIST. Rejeitado: ADR formal em `docs/adr/`, que não se paga num projeto mantido por uma pessoa.
+- **CHECKLIST, JOURNAL e CONCLUIDOS versionados, escritos para ser públicos.** O modo equipe atualiza os três por PR, então precisam estar no repo. Rejeitados: tornar o repo privado antes (pode depender de plano pago; não foi conferido) e manter os arquivos fora do git (as threads da nuvem não veriam o estado).
+- **`git push` liberado em branch; `main` e force push negados.** Negar todo push tiraria da sessão local a abertura de PR. Limite conhecido: o `deny` casa por padrão de texto, e um `git push` simples com a `main` ativa passa. A trava de verdade é a proteção de branch, ainda pendente.
+- **Um especialista além do planner e do revisor: `designer`.** Rejeitado: um especialista de conteúdo, que repetiria as regras da skill `update-content`.
+- **Modelos:** `planner` em fable, `code-reviewer` em opus, `designer` em sonnet, por escolha do dono.
+- **Preferências individuais:** só o `CLAUDE.local.md` no `.gitignore` e o parágrafo de precedência no `CLAUDE.md`. As preferências do dono já valem em todos os projetos pela configuração dele.
+- **Seis invariantes:** quatro tiradas do código e duas escritas pelo dono (merge e push na `main` só pelo humano; imagem só com direito de uso confirmado). Uma terceira regra dele, página com `[PENDENTE]` fica escondida, completou a invariante dos fatos.
+- **Classificação de risco.** Página nova em `content/pages/` é R1. "Rota nova" (R2) é arquivo novo em `app/`. Tipo novo de seção é R1 quando só acrescenta, e o PR avisa que a skill `update-content` precisa ser atualizada pelo dono.
+- **`CLAUDE.md` só recebeu acréscimos.** As regras do agente de conteúdo ficaram palavra por palavra, porque o workflow do CI depende delas. O texto novo diz que thread do Claude Projects é desenvolvimento, para a regra "when in doubt" não a tratar como pedido de conteúdo.
+
+**Descobertas**
+
+- **Chrome headless não renderiza abaixo de 500 px.** `--window-size=390` devolve uma imagem de 390 px de uma página renderizada em 500 px, cortada. Medido com `innerWidth`: 500. A saída foi uma moldura com `iframe` de 390 px servida por HTTP local; por `data:` o navegador bloqueia o acesso ao site. A receita está no `xp-cycle`.
+- **Item escondido dá 404 também no preview.** O loader tira o que tem `hidden: true` e as rotas têm `dynamicParams = false`. Por isso a revisão de página escondida é feita com capturas de uma cópia local.
+- **O que a documentação do Claude Projects diz e não diz.** `.claude/rules/` carrega no início das threads, menos as regras com `paths:`; o `permissions.deny` do repo não é aplicado. Ela não diz com que identidade os PRs são abertos. O `CLAUDE.md` aponta para o `agentes.md` de qualquer jeito, e a primeira mensagem de `docs/equipe.md` confirma os dois pontos na prática.
+- **O `gh` não envia imagem para o corpo de um PR.** Como a thread anexa as capturas é pergunta da primeira mensagem. Até a resposta, nenhuma captura é commitada.
+- **A `main` não tem proteção de branch.** Ligada, ela barra push direto, force push e merge com o CI vermelho. O merge de um PR verde continua sendo só instrução, porque o repo tem um colaborador e a proteção fica com 0 aprovações.
+
+- **O `deny` novo vale na sessão em andamento.** Um comando de validação que continha os textos negados, dentro de uma simulação, foi barrado. A lista de comandos de teste passou a ser lida de um arquivo.
+
+**Revisão independente**
+
+A primeira rodada reprovou o setup, com um bloqueio: a seção de proibições do `CLAUDE.md` se chamava "Never, in any mode" e, por isso, alcançava o agente de conteúdo. Duas frases dela contradiziam regras dele: escrever `[PENDENTE]` onde ele deve responder `needs-info`, e exigir confirmação de direito de uso para imagem anexada ao pedido. A seção passou a se chamar "Never, in development" e abre dizendo que o agente de conteúdo segue só as regras dele.
+
+Outros pontos corrigidos depois da revisão:
+
+- o `agentes.md` vence também o restante do `CLAUDE.md`, não só as skills;
+- o template de PR ganhou "Plano e risco" e a linha de critérios;
+- página tocada sem captura reprova e deixa o PR em rascunho, dito do mesmo jeito no `xp-cycle`, no `agentes.md` e no revisor;
+- a receita de captura passou a esperar o servidor responder e a encerrar os processos pelo PID;
+- `#AAAAAA` aparece em 11 pontos, não em 10;
+- proteger a `main` vem antes do merge do setup;
+- a identidade dos PRs das threads virou hipótese a confirmar.
+
+A segunda rodada, feita pelo `code-reviewer` do próprio repo, terminou em `REVISAO: APROVADA`, com três pontos de atenção corrigidos em seguida: o `allow` de `git diff`, `git status` e `git log` deixou de casar com comandos de nome parecido, como `git difftool`; o `agentes.md` passou a dizer o que a proteção de branch barra e o que não barra; e a espera da receita de captura ganhou limite de 30 s.
+
+**Verificação**
+
+- `npm run build` na `main`, antes de qualquer mudança, e de novo com o setup pronto: exit 0, "content valid — site "S7UDIO", 12 published case(s), 0 published page(s)", 17 páginas estáticas geradas.
+- `npm run check:paths -- origin/main`: exit 0 com "0 changed file(s)". Não prova nada sobre o setup, porque compara commits e ainda não havia nenhum.
+- Captura de `/work` pela receita do `xp-cycle`: 1440 px direta e 390 px com a moldura. A de 390 px foi aberta e conferida (barra com "Menu" e margem dos dois lados).
+- `git diff CLAUDE.md`: só acréscimos, nenhuma linha existente removida ou alterada; 149 linhas no total.
+- Simulação do `deny` por casamento de padrão: os três comandos do agente do CI passam; push na `main`, force push, instalação de pacote, `git add .` e `gh pr merge` são negados; `git push` simples passa.
+- **Não verificado:** o agente de conteúdo rodando no CI com o `CLAUDE.md` novo; `/agents` e `/permissions` numa sessão nova; se o `deny` barra o `npm install` sem argumento; qualquer coisa nas threads da nuvem.
