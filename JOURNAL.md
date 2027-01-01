@@ -6,6 +6,29 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — Projeto da equipe criado e ambiente provado (`docs/prova-ambiente-equipe`)
+
+**O que foi feito.** O dono criou o projeto no Claude Projects e mandou a primeira mensagem de `docs/equipe.md`. Uma thread só de leitura respondeu aos seis itens.
+
+**Respostas da prova**
+
+1. **Build:** passa depois de um `npm ci`.
+2. **Skills e subagents:** `xp-cycle`, `update-content`, `planner`, `designer` e `code-reviewer` carregam. `new-feature` e `my-verify` só como texto, como o `agentes.md` já previa. O `agentes.md` foi lido.
+3. **Capturas:** a receita funciona em 390 px e 1440 px. As capas não aparecem, porque a rede do ambiente bloqueia o Unsplash.
+4. **PR:** sem bloqueio técnico, mas o envio foi só simulado. Deve sair em nome do dono.
+5. **Captura no PR:** a thread não consegue anexar. Ela anexa na própria thread e põe o link no PR.
+6. **Tarefas:** três sugestões. A do leitor de tela em `/contact` entrou no CHECKLIST com critérios.
+
+**Decisões**
+
+- **As threads usam o prefixo `claude/`.** É o único que elas conseguem enviar. Não enfraquece nada: o `check` roda em todo PR para a `main`, e o `check:paths` só olha `content/`, que continua proibido para a equipe.
+- **Captura por link da thread,** não commitada no repo. Rejeitado: guardar imagens de evidência no repositório.
+
+**Verificação**
+
+- As afirmações da thread sobre o código foram conferidas no repo. As respostas sobre o ambiente da nuvem são relato dela.
+- **Não verificado:** abertura real de um PR por uma thread e em nome de quem ele sai; capturas com os domínios liberados.
+
 ## 01/01/2027 — Setup na `main` e agente de conteúdo testado (`docs/registro-teste-agente`)
 
 **O que foi feito.** O PR #6 (setup) entrou na `main` em 30/12/2026. Em seguida, o agente de conteúdo foi testado com o `CLAUDE.md` novo: primeiro em cópias locais do repo, depois no GitHub, do pedido ao PR. A correção do telefone exibido no site saiu desse teste (PR #9).

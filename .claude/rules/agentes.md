@@ -49,7 +49,7 @@ Em conflito com uma skill ou com o restante do `CLAUDE.md`, vale este arquivo.
 
 - **Início.** Quem abre a tarefa é o coordenador ou o humano na thread. Issue do GitHub é a fila do agente de conteúdo: a equipe não pega.
 - **Tarefa pronta para thread:** objetivo, critérios DADO/QUANDO/ENTÃO, risco R0/R1 e arquivos que deve tocar. Faltando algo, o coordenador completa ou pergunta antes de abrir.
-- **Branch.** A partir da `main`, com prefixo `feat/`, `fix/`, `chore/` ou `docs/`. Nunca `content/`: é o prefixo do agente de conteúdo, e o CI aplica o `check:paths` nessas branches.
+- **Branch.** A partir da `main`, com prefixo `claude/`, o único que as threads da nuvem conseguem enviar. Sessão com humano usa `feat/`, `fix/`, `chore/` ou `docs/`. Nunca `content/`: é o prefixo do agente de conteúdo, e o CI aplica o `check:paths` nessas branches.
 - **Paralelismo.** No máximo 2 threads. Tarefas que tocam o mesmo arquivo rodam em sequência; `content/site.json` (menu, contato, rodapé) é o caso mais comum. Isto é instrução, não trava.
 - **Fila de revisão.** Com 3 PRs esperando o humano, ninguém abre tarefa nova.
 - **Plano.** O `planner` classifica o risco. R0/R1 segue sem parar. R2/R3 para e pergunta.
@@ -93,5 +93,5 @@ Link de menu para a página só entra no PR que a publica.
 
 Ficam fora do repo e não são commitadas.
 
-- **Capturou, mas não conseguiu anexar ao PR:** diga isso em "Não verificado" e descreva o que capturou. Como anexar está em aberto no `CHECKLIST.md`.
+- **Capturou:** anexe as imagens na thread, ponha o link da thread em "Capturas" no PR e descreva em uma linha o que cada uma mostra. A thread não consegue pôr a imagem no corpo do PR; quem quiser vê-la ali arrasta à mão.
 - **Não conseguiu capturar** (ambiente sem navegador, por exemplo): a tarefa com tela não fica pronta. O `code-reviewer` reprova, o PR fica em rascunho com o motivo em "Não verificado", e o humano decide. Não instale navegador nem dependência para contornar.
