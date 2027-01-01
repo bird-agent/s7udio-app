@@ -1,6 +1,7 @@
 {
   "title": "How it works",
   "description": "How S7UDIO and an expert build a vertical SaaS together, in five steps: conversation, validation, build, launch and growth.",
+  "hidden": true,
   "sections": [
     {
       "type": "hero",

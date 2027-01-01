@@ -40,7 +40,7 @@ export function NavPill({ links, logo }: { links: NavLink[]; logo: Logo }) {
   return (
     <>
       {/* ───── Desktop: floating pill (md+) ───── */}
-      <header className="hidden md:block fixed top-4 left-1/2 -translate-x-1/2 w-max z-50">
+      <header className="hidden md:block fixed top-4 left-1/2 -translate-x-1/2 z-50">
         <nav
           aria-label="Primary"
           className="flex items-center gap-1 h-16 rounded-full bg-black/70 backdrop-blur-md pl-2 pr-2 overflow-hidden text-[#AAAAAA] font-medium leading-8"
