@@ -11,7 +11,7 @@
 
 ## Onde estou
 
-- **Modo equipe:** projeto criado e ambiente provado (etapa 1 de `docs/equipe.md`). Próximo passo: liberar os domínios do site no ambiente e rodar a primeira tarefa pequena (etapa 2).
+- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, com três PRs seguidos da equipe aceitos sem retrabalho (#12, #14 e #15). Próximo passo: definir as subpáginas, que viram as próximas tarefas da equipe.
 - **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. Próximo passo: definir as subpáginas que faltam.
 - **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch` e testado com o setup novo. Próximo passo: definir a próxima fase.
 
@@ -19,7 +19,7 @@
 
 - [~] **(humano)** Mergear o PR do setup (feito, PR #6). Falta: numa sessão nova na raiz do repo, conferir em `/agents` que aparecem `code-reviewer`, `planner` e `designer`, e em `/permissions` que o `deny` está lá.
 - [ ] **(humano)** Liberar no ambiente de nuvem do projeto os domínios listados em `docs/equipe.md`, seção 4. Sem isso, as capas não aparecem nas capturas.
-- [ ] Uma tarefa pequena pela equipe; depois duas em paralelo. Ronda agendada só depois de 3 PRs seguidos aceitos sem retrabalho.
+- [ ] **(humano)** Decidir se liga a ronda agendada (etapa 4, texto na seção 6 de `docs/equipe.md`). A condição, 3 PRs seguidos aceitos sem retrabalho, foi cumprida em 01/01/2027.
 
 ## Conteúdo do site
 
@@ -35,13 +35,13 @@
 
 ## Travas e qualidade
 
-- [ ] **(R1)** Fazer o leitor de tela ler a dica dos cards de `/contact`. Hoje o `aria-label` usa só o nome do card, e a dica fica de fora.
-  - DADO um card com dica ("Book a call" e "Pitch the opportunity"), QUANDO o leitor de tela chega nele, ENTÃO o nome acessível traz o nome do card e a dica.
-  - DADO um card sem dica ("Send an email" e "Call"), QUANDO o leitor de tela chega nele, ENTÃO o nome acessível continua igual ao de hoje.
-  - DADO a página em 390 px e 1440 px, QUANDO comparo antes e depois, ENTÃO nada mudou no visual.
-  - Arquivo: `app/contact/page.tsx`.
 - [ ] **(R2)** Fazer o `npm run validate` recusar `[PENDENTE]` em conteúdo publicado. Hoje a regra "página com `[PENDENTE]` fica escondida" é instrução e conferência do revisor, sem trava.
 - [ ] **(humano)** Decidir o framework de teste para `lib/content/` e `scripts/`. Enquanto não existir, lógica é R2 para a equipe.
+
+## Sugestões da equipe (o dono decide)
+
+- [ ] **(humano)** `/favicon.ico` responde 404. Próximo passo: definir o ícone do site.
+- [ ] **(humano)** Em `/contact`, o e-mail e o telefone dos cards ainda quebram em duas linhas em 768 px e abaixo de 360 px. Próximo passo: decidir se vale ajustar; se sim, vira tarefa R1.
 
 ## Carona no próximo PR
 
@@ -59,7 +59,6 @@
 - **Fundo do `body`.** `app/layout.tsx` aplica `bg-neutral-950`, que não é o preto puro do padrão visual. Falta confirmar se é intencional.
 - **`tsconfig.tsbuildinfo` versionado.** É arquivo gerado pelo build.
 - **Skill fora do lugar.** `.agents/skills/frontend-design/` não está em `.claude/skills/`, onde o Claude Code procura. Falta decidir se sai ou se muda de pasta.
-- **`components/LogoM.tsx` sem uso**, segundo o README.
 
 ## Anotações (padrões permanentes)
 
