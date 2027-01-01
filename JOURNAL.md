@@ -6,6 +6,23 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — Atualização de segurança do Next e do sharp (`chore/atualiza-next`)
+
+**O que foi feito.** Next 16.2.5 → 16.5.3, sharp 0.34.5 → 0.35.6, postcss 8.5.14 → 8.5.35 e dependências indiretas, pelo `npm audit fix`. O `npm audit` foi de 9 alertas (1 pacote crítico) para zero. Os alertas apareceram na prova do ambiente da equipe.
+
+**Decisões**
+
+- **Passou na frente da primeira tarefa da equipe.** Entre as falhas críticas do Next havia duas no otimizador de imagens, que o site usa em todas as capas. O `sharp` também converte as imagens anexadas aos pedidos do agente de conteúdo.
+- **React continua no 18.** O Next 16.5.3 ainda aceita. Subir para o 19 junto misturaria correção de segurança com mudança maior; virou dívida no CHECKLIST.
+- **Instalação feita pelo dono,** porque o `permissions.deny` nega instalar pacote.
+
+**Verificação**
+
+- `npm run build`: exit 0, 12 cases, 17 páginas estáticas.
+- Versão antiga e nova lado a lado, em `/work`, `/contact` e `/work/produto`, em 390 px e 1440 px: 0,000% de pixels diferentes. O otimizador de imagem respondeu igual nas duas.
+- `npm run images` com JPG, PNG e AVIF de teste: WebP em 2400 px, sem EXIF; o JPG tinha GPS na entrada.
+- **Não verificado:** HEIC de celular; hover e menu aberto; se a falha alcançava o site na Vercel, que pode tratar imagens por conta própria.
+
 ## 01/01/2027 — Projeto da equipe criado e ambiente provado (`docs/prova-ambiente-equipe`)
 
 **O que foi feito.** O dono criou o projeto no Claude Projects e mandou a primeira mensagem de `docs/equipe.md`. Uma thread só de leitura respondeu aos seis itens.
