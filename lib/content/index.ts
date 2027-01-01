@@ -105,8 +105,9 @@ function collectRefs(site: Site | null, cases: Case[], pages: Page[]) {
   return { images, links };
 }
 
-// Marks a fact the owner has not provided yet. Allowed in hidden drafts only.
-const PLACEHOLDER = /\[\s*PENDENTE\s*\]/i;
+// Marks a fact the owner has not provided yet: [PENDENTE], or with a note, [PENDENTE: price].
+// Allowed in hidden drafts only.
+const PLACEHOLDER = /\[\s*PENDENTE\b[^\]]*\]/i;
 
 /** Returns the path of every text that still has the placeholder (e.g. "sections.0.title"). */
 function findPlaceholders(value: unknown, where = ""): string[] {
