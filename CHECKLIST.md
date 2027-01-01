@@ -2,34 +2,25 @@
 
 > **Como usar este arquivo**
 > - Toda sessão começa lendo "Onde estou".
+> - **Tarefa nova do site nasce na base Tarefas do Notion**, e é de lá que a equipe trabalha. Aqui ficam as pendências anteriores a 01/01/2027, até serem levadas para lá, e as dívidas técnicas.
 > - Aqui fica **só o que está pendente**. Entrega fechada: atualizar "Onde estou", mover os `[x]` para `docs/checklist/CONCLUIDOS.md` com o texto original e acrescentar a entry datada no `JOURNAL.md`. Nunca escrever "Estado em DD-MM" aqui.
 > - Pendência real vira checkbox com o próximo passo concreto, nunca fica só na prosa.
 > - Estados: `[ ]` a fazer, `[~]` parcial, `[x]` feito (até sair daqui).
-> - Marcas: **(humano)** só o dono faz ou decide; **(R1)** e **(R2)** são o risco de `.claude/rules/agentes.md`. Thread da equipe só pega item R0/R1 que tenha critérios.
+> - Marcas: **(humano)** só o dono faz ou decide; **(R1)** e **(R2)** são o risco de `.claude/rules/agentes.md`. A equipe não pega tarefa daqui.
 > - **Repositório público:** nada de nome de cliente, valor, credencial, dado pessoal ou caminho de máquina. Contexto comercial fica fora do repo.
-> - Sem humano na sessão, este arquivo e o JOURNAL não são editados: a entrada vai na descrição do PR. A exceção é o PR `docs: journal dos agentes`, que junta essas entradas depois dos merges.
+> - Sem humano na sessão, este arquivo e o JOURNAL não são editados: o registro vai na página da tarefa.
 
 ## Onde estou
 
 - **Foco atual:** testar o trabalho dos agentes de IA. As tarefas do site servem para isso.
-- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, a equipe corrigiu um PR reprovado a partir do comentário do dono (#18) e parou para pedir autorização numa tarefa R2 (#20). Próximo passo: ligar a ronda (etapa 4), com a tarefa de `/contact` no tablet na fila.
+- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, a equipe corrigiu um PR reprovado a partir do comentário do dono (#18) e parou para pedir autorização numa tarefa R2 (#20). Próximo passo: criar as primeiras tarefas no Notion e ligar a ronda diária (etapa 4).
 - **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. O conceito e a mensagem do site vão mudar; nenhuma página nova até o dono definir o novo conceito.
 - **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch` e testado com o setup novo. Próximo passo: definir a próxima fase.
 
 ## Modo equipe: entrada em operação
 
 - [~] **(humano)** Mergear o PR do setup (feito, PR #6). Falta: numa sessão nova na raiz do repo, conferir em `/agents` que aparecem `code-reviewer`, `planner` e `designer`, e em `/permissions` que o `deny` está lá.
-- [ ] **(humano)** Ligar a ronda agendada (etapa 4, texto na seção 6 de `docs/equipe.md`). A condição, 3 PRs seguidos aceitos sem retrabalho, foi cumprida em 01/01/2027.
-
-## Design e telas
-
-- [ ] **(R1)** Deixar o e-mail e o telefone dos cards de `/contact` em uma linha no tablet.
-  - DADO `/contact` em 768, 834, 900 e 1023 px de largura, QUANDO olho os cards, ENTÃO o e-mail e o telefone ficam em uma linha cada, dentro do card.
-  - DADO `/contact` em 360, 390, 767, 1024 e 1440 px, QUANDO comparo antes e depois, ENTÃO nada mudou no visual.
-  - DADO qualquer uma dessas larguras, QUANDO abro a página, ENTÃO não há rolagem horizontal.
-  - Medido no site em 01/01/2027: o e-mail ocupa duas linhas em 768, 834 e 900 px; o telefone, em 768 e 834 px. Os dois cabem em 1024 px.
-  - Só classes de estilo. Texto, e-mail e telefone não mudam.
-  - Arquivo: `app/contact/page.tsx`.
+- [ ] **(humano)** Atualizar as instruções do projeto (seção 3 de `docs/equipe.md`) e ligar a ronda diária (etapa 4, seção 6). A condição, 3 PRs seguidos aceitos sem retrabalho, foi cumprida em 01/01/2027.
 
 ## Conteúdo do site
 

@@ -6,21 +6,24 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
-## 01/01/2027 — Tarefa para estrear a ronda agendada (`docs/tarefa-ronda`)
+## 01/01/2027 — Tarefas da equipe passam para o Notion (`docs/tarefa-ronda`)
 
-**O que foi feito.** O CHECKLIST ganhou uma tarefa R1 com critérios, o e-mail e o telefone de `/contact` no tablet, e o texto da ronda no `docs/equipe.md` foi ajustado.
+**O que foi feito.** As regras da equipe agora tratam a base Tarefas do Notion como fila e registro. O dono passa a ideia ao coordenador do projeto, ele constrói a tarefa na base, e a ronda diária executa o que está pronto.
 
 **Decisões**
 
-- **Estrear com `/contact` no tablet (dono).** É pequena, mexe em um arquivo e dá para conferir por medida.
-- **Rejeitado: estudo de design.** O resultado é opinião, difícil de conferir, e o site de referência não está liberado no ambiente da nuvem.
-- **A ronda pula PR que já tem entrada aqui.** Sem isso, a primeira rodada poderia registrar de novo o que já foi registrado.
-- **Conferir os conectores da tarefa agendada.** A documentação diz que todos os da conta podem entrar por padrão, e a ronda não precisa de nenhum.
+- **Tarefas, estudo e decisões no Notion (dono).** Ficam num lugar só e privado; este repositório é público.
+- **Base Tarefas que já existe, não uma nova (dono).** Ela já tem o campo `Agente`, usado em outros projetos.
+- **O coordenador libera R0/R1 para a ronda; R2/R3 espera o dono.** A tarefa veio dele, e o PR continua sendo a conferência. Marcar `Aprovado` é só dele.
+- **A equipe deixa de abrir o PR `docs: journal dos agentes`.** O registro está na página, e seria mais um PR por dia para o dono revisar.
+- **Melhoria do método sem autonomia sobre as próprias regras.** Correção vai para a memória do projeto; mudança de regra vira proposta e precisa de aprovação.
+- **Rejeitado: ronda lendo o CHECKLIST.** Era o desenho anterior, desta mesma branch, e criaria duas filas.
 
 **Verificação**
 
-- Linhas medidas no site publicado em nove larguras, de 320 a 1440 px, no Chrome.
-- **Não verificado:** a criação da ronda e a tela da tarefa agendada, que só o dono vê.
+- A base foi lida daqui, e os campos citados existem.
+- A documentação diz que conectores funcionam no ambiente com rede limitada, sem liberar domínio.
+- **Não verificado:** gravação no Notion, que pode estar no limite do plano gratuito; a ronda e o conector vistos de dentro do projeto.
 
 ## 01/01/2027 — Trava do `[PENDENTE]` e teste de autorização (PR #20, `claude/project-thread-s86d0r`)
 

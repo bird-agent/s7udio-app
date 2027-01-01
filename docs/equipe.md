@@ -41,6 +41,14 @@ Este projeto cuida do site institucional do S7UDIO, no repositório bird-agent/s
 - No CLAUDE.md, a seção "Content agent rules" é do agente de conteúdo do CI e não vale
   para estas threads. A seção "Never, in development" vale. Issue do GitHub é a fila do
   agente de conteúdo: não pegue.
+- As tarefas vivem na base Tarefas do Notion, seção "Tarefa no Notion" do agentes.md. O
+  CHECKLIST.md não é fila.
+- Coordenador: quando eu passar uma ideia, não comece a executar. Procure um card igual;
+  se não houver, crie um. Estude o código, escreva critérios, risco e plano, e me faça na
+  conversa só as perguntas que mudam o resultado. Minhas respostas vão para a página.
+  Sem pergunta aberta: R0/R1 recebe Agente = Iniciar, e R2/R3, Plano para aprovar.
+  A ronda diária executa. Só comece na hora se eu pedir "agora".
+- Quando eu corrigir algo, guarde na memória do projeto.
 - Uma tarefa por thread, uma branch a partir da main (nunca com prefixo content/), um PR.
 - Coordenador: não implemente. Confira risco, critérios e arquivos em comum antes de
   abrir threads. No máximo 2 ao mesmo tempo; com 3 PRs esperando por mim, pare.
@@ -66,7 +74,7 @@ Abra uma thread que só leia o repositório, sem alterar nenhum arquivo, e me re
    biblioteca do sistema, domínio bloqueado), sem adicionar dependência ao package.json.
 4. O que falta para abrir um PR, e em nome de quem ele sairia.
 5. Como você anexa uma captura a um PR sem commitar a imagem no repositório.
-6. Até três tarefas R0/R1 pequenas para começar: primeiro as do CHECKLIST.md que têm
+6. Até três tarefas R0/R1 pequenas para começar: primeiro as do Notion que têm
    critérios; se faltar, proponha outras e diga de onde tirou. Não inicie nenhuma.
 ```
 
@@ -92,21 +100,28 @@ Avance só quando a etapa anterior passar:
 O horário é sugestão: ajuste ao colar.
 
 ```text
-Crie uma tarefa agendada neste projeto, nos dias úteis às 9h:
-1. PRs mergeados desde a última ronda: abra um único PR "docs: journal dos agentes",
-   juntando no CHECKLIST.md e no JOURNAL.md as entradas escritas na descrição de cada PR.
-   Pule os que já têm entrada no JOURNAL.md; se não sobrar nenhum, não abra o PR.
-2. PRs com CI vermelho ou comentário meu: retome a thread.
-3. Se houver menos de 3 PRs esperando por mim, inicie até 2 tarefas R0/R1 abertas no
-   CHECKLIST.md que tenham critérios. Não crie tarefa nova por conta própria.
-4. Resuma em até 5 linhas: pronto para revisar, travado e o que depende de mim. Se nada
-   mudou, uma linha.
+Crie uma tarefa agendada neste projeto, todos os dias às 9h (horário de Brasília). Crie só
+o agendamento, sem começar nenhuma tarefa agora. Siga .claude/rules/agentes.md, seção
+"Tarefa no Notion". Em cada ronda, nesta ordem:
+1. Teste a leitura da base Tarefas. Se falhar, avise e pare.
+2. PRs: retome a thread dos que têm CI vermelho ou comentário meu. PR mergeado: atualize a
+   página e, sem subtarefa aberta, marque Status = Concluída. PR fechado sem merge:
+   registre o motivo e deixe Agente vazio.
+3. Card em "Em execução" sem thread ativa: retome, ou marque Falhou com o motivo.
+4. Estude os cards com Agente vazio: complete critérios, risco e plano, e escreva as
+   perguntas que faltam. Leia meus comentários novos e leve cada resposta para Decisões.
+5. Com menos de 3 PRs esperando por mim, inicie até 2 cards em Iniciar ou Aprovado, com
+   Data de execução até hoje. Escolha por: prazo do cliente, o que destrava outra tarefa,
+   data mais antiga. Não abra juntos dois que tocam o mesmo arquivo.
+6. Resuma em até 6 linhas: iniciado e por quê, pronto para revisar, travado, perguntas
+   para mim e melhoria de método proposta. Sem novidade, uma linha.
 ```
 
 Depois de criar, abra a tarefa agendada e confira:
 
-- **Conectores:** por padrão, a tarefa agendada pode incluir todos os conectores da conta (e-mail, agenda, notas). Retire os que aparecerem: a ronda só precisa do repositório.
+- **Conectores:** por padrão, a tarefa agendada pode incluir todos os da conta. Deixe só o **Notion** e retire os outros (e-mail, agenda, arquivos). O conector do Notion alcança o que o dono alcança: limitar a leitura aos cards deste site é instrução, não trava.
 - **Ambiente:** o mesmo do projeto, com os domínios da seção 4.
+- **Gravação:** o workspace do Notion precisa aceitar conteúdo novo. No plano gratuito, ao chegar no limite de blocos, a equipe lê mas não registra.
 - **Primeiro teste:** **Run now** roda na hora, sem esperar o horário.
 
 Para parar a ronda, desligue a tarefa agendada. Detalhes em https://code.claude.com/docs/en/routines.

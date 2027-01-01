@@ -56,10 +56,9 @@ página tocada em 390 px e 1440 px. O que não foi possível abrir ou capturar v
 
 ## Para o CHECKLIST e o JOURNAL
 
-<!-- Guia para a IA: sem humano na sessão você não edita CHECKLIST.md nem
-JOURNAL.md. Escreva aqui a entry do JOURNAL (o que foi feito, decisões com o
-porquê, verificação) e o item do CHECKLIST que fecha ou que nasce. Com humano na
-sessão e os dois arquivos já atualizados no PR: "Já atualizados neste PR". -->
+<!-- Guia para a IA: modo equipe: escreva "Registrado na página da tarefa", sem
+link e sem copiar conversa do Notion, que é privado. Sessão com humano e os dois
+arquivos atualizados no PR: "Já atualizados neste PR". -->
 
 ## Checklist final
 

@@ -61,7 +61,8 @@ The content agent keeps only its rules above (missing info is `needs-info`).
 - **No human in the session (team mode):** read `.claude/rules/agentes.md`
   first. It wins over the skills and over the rest of this file.
 - **State:** start at "Onde estou" in `CHECKLIST.md`; a human session closes
-  with an entry in `JOURNAL.md`.
+  with an entry in `JOURNAL.md`. Team mode tracks tasks in Notion instead
+  (`.claude/rules/agentes.md`).
 - **Git:** a branch per change, Conventional Commits, `git add` with explicit
   paths. Merging and pushing to `main` belong to the human, in every mode.
 - **External skills:** `.claude/rules/skills-policy.md`.
