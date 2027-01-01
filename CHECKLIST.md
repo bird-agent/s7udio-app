@@ -11,14 +11,13 @@
 
 ## Onde estou
 
-- **Modo equipe:** estrutura montada na branch `chore/ai-dev-setup`. `main` protegida. Próximo passo: mergear o PR do setup.
+- **Modo equipe:** estrutura na `main`, que está protegida. Próximo passo: instalar o app do Claude no GitHub e criar o projeto.
 - **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. Próximo passo: definir as subpáginas que faltam.
-- **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch`. Próximo passo: definir a próxima fase.
+- **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch` e testado com o setup novo. Próximo passo: definir a próxima fase.
 
 ## Modo equipe: entrada em operação
 
-- [ ] **(humano)** Mergear o PR do setup. Numa sessão nova na raiz do repo, conferir em `/agents` que aparecem `code-reviewer`, `planner` e `designer`, e em `/permissions` que o `deny` está lá.
-- [ ] **(humano)** Depois do merge, rodar o `update-content` numa issue de teste, para provar que o agente de conteúdo não mudou de comportamento.
+- [~] **(humano)** Mergear o PR do setup (feito, PR #6). Falta: numa sessão nova na raiz do repo, conferir em `/agents` que aparecem `code-reviewer`, `planner` e `designer`, e em `/permissions` que o `deny` está lá.
 - [ ] **(humano)** Instalar o app do Claude no GitHub só neste repositório, criar o projeto no Claude Projects e colar os textos de `docs/equipe.md`.
 - [ ] **(humano)** Rodar a primeira mensagem (prova do ambiente) e registrar as respostas no JOURNAL.
 - [ ] Definir como as capturas chegam ao PR, com a resposta da primeira mensagem. Até lá, nenhuma captura é commitada no repo.
@@ -27,9 +26,6 @@
 ## Conteúdo do site
 
 - [ ] **(humano)** Definir as subpáginas que faltam. `content/pages/` está vazio e o menu só tem Our Work e Contact. Depois da lista, cada página é uma tarefa R1.
-- [ ] **(R1)** Corrigir `phone.display` em `content/site.json`: mostra um 9 a mais que o `phone.href`.
-  - DADO o site publicado, QUANDO abro `/contact` e o rodapé, ENTÃO o telefone exibido tem exatamente os dígitos do `phone.href`.
-  - Arquivo: `content/site.json`, só o campo `phone.display`.
 - [ ] **(humano)** Confirmar se a frase "We're not an agency." ainda representa a empresa (`content/cases/parceria.json`).
 - [ ] **(humano)** Fornecer as imagens que substituem as 12 capas do Unsplash, com o direito de uso confirmado. Até lá, as capas atuais ficam.
 

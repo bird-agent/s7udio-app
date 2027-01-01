@@ -14,3 +14,11 @@ Os itens anteriores a 28/12/2026 não vieram de um CHECKLIST: foram reconstruíd
 ## Modo equipe: entrada em operação
 
 - [x] **(humano)** Proteger a `main` (passo a passo em `docs/equipe.md`). Vem antes de tudo: é a trava do modo equipe.
+- [x] **(humano)** Depois do merge, rodar o `update-content` numa issue de teste, para provar que o agente de conteúdo não mudou de comportamento. (issues #7 e #8, 01/01/2027)
+
+## Conteúdo do site
+
+- [x] **(R1)** Corrigir `phone.display` em `content/site.json`: mostra um 9 a mais que o `phone.href`.
+  - DADO o site publicado, QUANDO abro `/contact` e o rodapé, ENTÃO o telefone exibido tem exatamente os dígitos do `phone.href`.
+  - Arquivo: `content/site.json`, só o campo `phone.display`.
+  - Entregue pelo agente de conteúdo no PR #9, 01/01/2027.
