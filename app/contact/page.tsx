@@ -66,7 +66,7 @@ export default function ContactPage() {
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
               aria-label={display ? `${item.label}: ${display}` : item.label}
-              className="group relative flex flex-col rounded-[24px] bg-zinc-800 ring-1 ring-white/5 p-6 md:p-7 min-h-[320px] md:min-h-[220px] cursor-pointer transition-all duration-200 hover:bg-surface hover:ring-white/15 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="group relative flex flex-col rounded-[24px] bg-zinc-800 ring-1 ring-white/5 px-4 py-6 md:p-7 min-h-[320px] md:min-h-[220px] cursor-pointer transition-all duration-200 hover:bg-surface hover:ring-white/15 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {/* Header: icon + label */}
               <div className="flex items-start gap-2.5 text-white pr-7">
@@ -81,24 +81,25 @@ export default function ContactPage() {
               {/* Arrow affordance — slides in on hover */}
               <span
                 aria-hidden
-                className="absolute top-6 right-6 md:top-7 md:right-7 text-white/40 text-lg leading-none translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-white"
+                className="absolute top-6 right-4 md:top-7 md:right-7 text-white/40 text-lg leading-none translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-white"
               >
                 {isExternal ? "↗" : "→"}
               </span>
 
-              {/* Value or hint */}
+              {/* Value or hint. Email/phone stay on one line from 360px up to md;
+                  the smaller text and px-4 above are what make them fit. */}
               {display && (
                 <p
-                  className={`mt-auto pt-6 text-sm md:text-[0.95rem] leading-snug ${
+                  className={`mt-auto pt-6 md:text-[0.95rem] leading-snug ${
                     item.value
-                      ? "text-white/80 group-hover:text-white"
-                      : "text-[#AAAAAA]/70 italic"
+                      ? "text-xs min-[390px]:text-[13px] text-white/80 group-hover:text-white"
+                      : "text-sm text-[#AAAAAA]/70 italic"
                   } transition-colors duration-200`}
                 >
                   <span
                     className={
                       item.value
-                        ? "bg-[length:0_1px] bg-no-repeat bg-bottom group-hover:bg-[length:100%_1px] bg-gradient-to-r from-white/40 to-white/40 transition-[background-size] duration-300 break-words"
+                        ? "bg-[length:0_1px] bg-no-repeat bg-bottom group-hover:bg-[length:100%_1px] bg-gradient-to-r from-white/40 to-white/40 transition-[background-size] duration-300 break-words min-[360px]:whitespace-nowrap md:whitespace-normal"
                         : ""
                     }
                   >
