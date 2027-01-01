@@ -71,7 +71,8 @@ Abra uma thread que só leia o repositório, sem alterar nenhum arquivo, e me re
 O que fazer com as respostas:
 
 - **Item 3 falhou:** o conserto vai no ambiente de nuvem do projeto (script de preparação e domínios liberados), não no repositório.
-- **Item 5:** registre a resposta no `JOURNAL.md` e feche o item "como as capturas chegam ao PR" do `CHECKLIST.md`.
+- **Domínios que o site precisa** para as capturas saírem fiéis: `images.unsplash.com` (capas), `fonts.googleapis.com` e `fonts.gstatic.com` (fonte). Ficam em Configurações do projeto → Ambiente, com acesso de rede Limited.
+- **Item 5:** respondido em 01/01/2027. A regra está em "Capturas", no `agentes.md`.
 - O que vier errado vira regra no `agentes.md`.
 
 ## 5. Entrada em operação

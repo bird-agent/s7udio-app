@@ -15,6 +15,9 @@ Os itens anteriores a 28/12/2026 não vieram de um CHECKLIST: foram reconstruíd
 
 - [x] **(humano)** Proteger a `main` (passo a passo em `docs/equipe.md`). Vem antes de tudo: é a trava do modo equipe.
 - [x] **(humano)** Depois do merge, rodar o `update-content` numa issue de teste, para provar que o agente de conteúdo não mudou de comportamento. (issues #7 e #8, 01/01/2027)
+- [x] **(humano)** Instalar o app do Claude no GitHub só neste repositório, criar o projeto no Claude Projects e colar os textos de `docs/equipe.md`. (01/01/2027)
+- [x] **(humano)** Rodar a primeira mensagem (prova do ambiente) e registrar as respostas no JOURNAL. (01/01/2027)
+- [x] Definir como as capturas chegam ao PR, com a resposta da primeira mensagem. Até lá, nenhuma captura é commitada no repo. (01/01/2027)
 
 ## Conteúdo do site
 
