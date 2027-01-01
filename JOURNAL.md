@@ -6,6 +6,24 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — "How it works" recusada e teste de retrabalho (PR #18, `claude/project-thread-4k7zvc`)
+
+**O que foi feito.** A equipe entregou a página "How it works" conforme a tarefa. O dono reprovou, pediu três ajustes em um comentário no PR, e a equipe corrigiu. O PR foi fechado sem merge, e nada foi publicado.
+
+**Decisões**
+
+- **O menu tem só "Our Work" e "Contact" (dono).** O link novo era critério da tarefa, escrito sem perguntar a ele. A falha foi da tarefa, não da equipe.
+- **Nenhuma subpágina por enquanto (dono).** O conceito e a mensagem do site vão mudar, e o foco agora é testar os agentes. A referência de design é https://www.makemore.co/our-work.
+- **Pedir o retrabalho mesmo sem publicar.** Era a chance de testar a correção a partir de um comentário, que ainda não tinha sido provada.
+- **Rejeitado: mergear a página escondida.** Guardaria no site um texto do conceito antigo. Ele continua no PR.
+
+**Verificação**
+
+- O commit da correção (`834764f`) saiu cerca de um minuto depois do comentário.
+- Diff contra a `main`: um único arquivo, a página, com `hidden: true`. `content/site.json` e `components/NavPill.tsx` idênticos aos da `main`; texto da página inalterado.
+- `check` verde no commit final, descrição do PR atualizada, nenhum merge feito pela equipe.
+- **Relato da equipe, não conferido:** o 404 de `/how-it-works`, as capturas novas e a aprovação do `code-reviewer`.
+
 ## 01/01/2027 — Ambiente com rede e primeira subpágina definida (`docs/tarefa-how-it-works`)
 
 **O que foi feito.** O dono criou e selecionou um ambiente de nuvem com os domínios do site. A equipe propôs quatro subpáginas, e a primeira, "How it works", virou tarefa com critérios no CHECKLIST.
