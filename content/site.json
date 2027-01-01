@@ -10,6 +10,7 @@
   "bookingUrl": "https://cal.com/studioseven",
   "nav": [
     { "label": "Our Work", "href": "/work" },
+    { "label": "How it works", "href": "/how-it-works" },
     { "label": "Contact", "href": "/contact" }
   ],
   "work": { "metaTitle": "Method — S7UDIO" },

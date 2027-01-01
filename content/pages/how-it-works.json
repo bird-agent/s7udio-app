@@ -1,0 +1,59 @@
+{
+  "title": "How it works",
+  "description": "How S7UDIO and an expert build a vertical SaaS together, in five steps: conversation, validation, build, launch and growth.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "How it works",
+      "title": "From first conversation to recurring revenue.",
+      "text": "You know the market. We design and build the software. This is the path we take together, in five steps."
+    },
+    {
+      "type": "text",
+      "title": "1. Conversation",
+      "paragraphs": [
+        "It starts with a 30-minute call. You tell us about your niche and the problem you see in it.",
+        "How well you know the market matters more than the idea."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "2. Validation",
+      "paragraphs": [
+        "Before validation, we agree on how the revenue is split. The split reflects what each side brings.",
+        "Then we check three things: the problem is real, a customer is willing to pay, and there is a channel to reach them. Building waits until all three are in place."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "3. Build",
+      "paragraphs": [
+        "We're not an agency. We share the risk and the decisions with you.",
+        "You tell us what makes sense for your market. We turn it into software made for that niche, with a first screen that shows its value."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "4. Launch",
+      "paragraphs": [
+        "We launch through your channel: your community, your list, your direct contacts. We start there instead of spending on ads to people who don't know the product.",
+        "The first customers show whether the model works."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "5. Growth",
+      "paragraphs": [
+        "We keep releasing in short cycles. Real usage guides each decision.",
+        "We look at engagement, conversion and retention together, and grow at the pace of the niche.",
+        "The goal is recurring revenue, shared between us. We stay for the long term."
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Tell us about your market.",
+      "text": "The first step is a 30-minute call about your niche and the problem you see in it.",
+      "button": { "label": "Get in touch", "href": "/contact" }
+    }
+  ]
+}
