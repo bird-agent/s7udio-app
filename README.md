@@ -28,7 +28,6 @@ app/
 components/
   NavPill.tsx             # Pill desktop / barra+overlay mobile, link ativo azul
   Footer.tsx              # CTA + stack centralizada + watermark SVG full-bleed
-  LogoM.tsx               # Logo SVG (não usado atualmente; logo vem de /public/logos/svg-s7.svg)
   CaseCard.tsx            # Imagem + overlay no hover/touch
   sections/               # Biblioteca de seções: hero, text, image, gallery, cta, case-grid
 
