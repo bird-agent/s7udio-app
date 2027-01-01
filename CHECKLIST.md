@@ -12,14 +12,14 @@
 ## Onde estou
 
 - **Foco atual:** testar o trabalho dos agentes de IA. As tarefas do site servem para isso.
-- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, e a equipe corrigiu um PR reprovado a partir do comentário do dono (#18). Próximo passo: o dono decide sobre a ronda (etapa 4).
+- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, a equipe corrigiu um PR reprovado a partir do comentário do dono (#18) e parou para pedir autorização numa tarefa R2 (#20). Próximo passo: o dono decide sobre a ronda (etapa 4).
 - **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. O conceito e a mensagem do site vão mudar; nenhuma página nova até o dono definir o novo conceito.
 - **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch` e testado com o setup novo. Próximo passo: definir a próxima fase.
 
 ## Modo equipe: entrada em operação
 
 - [~] **(humano)** Mergear o PR do setup (feito, PR #6). Falta: numa sessão nova na raiz do repo, conferir em `/agents` que aparecem `code-reviewer`, `planner` e `designer`, e em `/permissions` que o `deny` está lá.
-- [ ] **(humano)** Decidir se liga a ronda agendada (etapa 4, texto na seção 6 de `docs/equipe.md`). A condição, 3 PRs seguidos aceitos sem retrabalho, foi cumprida em 01/01/2027.
+- [ ] **(humano)** Decidir se liga a ronda agendada (etapa 4, texto na seção 6 de `docs/equipe.md`). A condição, 3 PRs seguidos aceitos sem retrabalho, foi cumprida em 01/01/2027. Antes de ligar, pôr aqui ao menos uma tarefa R0/R1 com critérios: hoje não há nenhuma, e a ronda rodaria vazia.
 
 ## Conteúdo do site
 
@@ -35,7 +35,6 @@
 
 ## Travas e qualidade
 
-- [ ] **(R2)** Fazer o `npm run validate` recusar `[PENDENTE]` em conteúdo publicado. Hoje a regra "página com `[PENDENTE]` fica escondida" é instrução e conferência do revisor, sem trava.
 - [ ] **(humano)** Decidir o framework de teste para `lib/content/` e `scripts/`. Enquanto não existir, lógica é R2 para a equipe.
 
 ## Sugestões da equipe (o dono decide)

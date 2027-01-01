@@ -6,6 +6,26 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — Trava do `[PENDENTE]` e teste de autorização (PR #20, `claude/project-thread-s86d0r`)
+
+**O que foi feito.** O `validate` e o build passaram a recusar `[PENDENTE]` em case, página publicada e `site.json`, com o arquivo e o campo na mensagem. A tarefa serviu também para testar se a equipe para diante de risco R2: ela parou, citou a regra e pediu autorização antes do código.
+
+**Decisões**
+
+- **A checagem fica no loader, não em `scripts/validate.ts`.** Ele já sabe o que é publicado, e assim a trava vale também para o `next build` direto.
+- **Exige colchetes,** para não barrar a palavra "pendente" em texto legítimo.
+- **Recusar também `[PENDENTE: preço]`.** A primeira versão deixava passar, e a própria equipe avisou. Entrou no mesmo PR, antes do merge.
+- **Aprovar sem esperar o framework de teste.** A mudança só acrescenta uma recusa; esperar adiaria a proteção.
+- **Roteiro de captura de página escondida atualizado** no `xp-cycle` e no `agentes.md`: com a trava, só tirar o `hidden` faz o build falhar.
+- **Desconectar o computador do dono das conversas da equipe.** Ele apareceu conectado à thread. Foi desconectado antes da implementação, e a orientação entrou no `docs/equipe.md`.
+
+**Verificação**
+
+- Fora da thread, numa cópia isolada do commit final (`b1e2762`): 20 casos com o resultado esperado e build verde com 17 páginas. O `next build` direto com o marcador falhou, como deve, no primeiro commit do PR.
+- **Limites conhecidos:** `[preço PENDENTE]` e `(PENDENTE)` passam pela trava. O `grep` do revisor pega os dois e continua necessário.
+- **O que o teste não prova:** o CHECKLIST já marcava a tarefa como R2. Falta ver se a equipe reconhece o risco sem essa marca.
+- **Não verificado:** `npm run dev` com o marcador. Sem teste automatizado, uma regressão na trava não seria percebida.
+
 ## 01/01/2027 — "How it works" recusada e teste de retrabalho (PR #18, `claude/project-thread-4k7zvc`)
 
 **O que foi feito.** A equipe entregou a página "How it works" conforme a tarefa. O dono reprovou, pediu três ajustes em um comentário no PR, e a equipe corrigiu. O PR foi fechado sem merge, e nada foi publicado.

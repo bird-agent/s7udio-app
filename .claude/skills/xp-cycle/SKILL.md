@@ -79,8 +79,8 @@ kill $SRV $MOLD
 
 Escondido dá 404 no site local e no preview da Vercel: o loader tira o item (`lib/content/index.ts`) e as rotas têm `dynamicParams = false`. Para revisar:
 
-1. Tirar o `hidden` **só na cópia local** e capturar em 390 px e 1440 px.
-2. Restaurar `hidden: true` **antes do commit**.
+1. Tirar o `hidden` **só na cópia local** e capturar em 390 px e 1440 px. Se houver `[PENDENTE]`, trocar também cada marcador por "(to be confirmed)": sem o `hidden`, o `validate` e o build recusam o marcador.
+2. Restaurar `hidden: true` e cada `[PENDENTE]` **antes do commit**, e conferir no `git diff` que os dois voltaram.
 3. Capturas no PR, com a nota de que o preview dá 404 de propósito.
 4. Conferir que este comando sai vazio:
 
