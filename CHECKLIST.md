@@ -53,6 +53,7 @@
 
 ## Dívidas arquiteturais conhecidas
 
+- **React 18 com os dias contados no Next.** O build do Next 16.5.3 avisa que o suporte ao React 18 está obsoleto e sai no Next 17. A atualização para o React 19 é R2 e precisa vir antes do Next 17.
 - **Sem testes automatizados e sem lint.** O gate é só `npm run build`. Decisão em aberto, acima.
 - **Cinza escrito à mão × token.** `#AAAAAA` aparece em 11 pontos de `app/` e `components/`; o token `muted` é outro tom. Falta decidir qual vale antes de unificar.
 - **Fundo do `body`.** `app/layout.tsx` aplica `bg-neutral-950`, que não é o preto puro do padrão visual. Falta confirmar se é intencional.
