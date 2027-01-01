@@ -6,6 +6,29 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — Setup na `main` e agente de conteúdo testado (`docs/registro-teste-agente`)
+
+**O que foi feito.** O PR #6 (setup) entrou na `main` em 30/12/2026. Em seguida, o agente de conteúdo foi testado com o `CLAUDE.md` novo: primeiro em cópias locais do repo, depois no GitHub, do pedido ao PR. A correção do telefone exibido no site saiu desse teste (PR #9).
+
+**Decisões**
+
+- **O PR #6 foi mergeado sem o `check` ter rodado.** O GitHub não entregava máquina para o job, e quatro tentativas ficaram na fila. Com autorização do dono, a exigência do `check` saiu do ruleset por cerca de dez minutos, só para esse merge, e voltou logo depois. PR obrigatório e bloqueio de force push e de exclusão continuaram ativos. Base para aceitar: o PR não tocava em nenhum arquivo do site, o build local e o deploy de preview tinham passado. O `check` rodou depois do merge e passou.
+- **Rejeitado: tirar o `check` da proteção de vez.** É a trava que impede um PR quebrado de chegar ao site.
+- **O teste real usou um pedido que já estava no CHECKLIST** (o telefone), em vez de um inventado, para o resultado poder ser aproveitado.
+
+**Descobertas**
+
+- **A causa provável da fila era do GitHub.** O incidente "Run start delays for Actions runners" foi aberto em 30/12/2026 às 20:05 UTC e resolvido às 00:19 UTC, mas as nossas execuções já esperavam desde as 17:14 UTC. Até ele ser aberto, a página de status dizia "operational". Job parado na fila, sem máquina atribuída, não é erro do repo.
+- **O grupo de runners `Default` da organização exclui repositórios públicos.** Não é a causa: ele serve para máquinas próprias, e o `ubuntu-latest` é do GitHub. Liberar repositório público nesse grupo não fez a fila andar.
+
+**Verificação**
+
+- Cópias locais, com as ferramentas e o formato de resposta do CI: pedido incompleto terminou em `needs-info`, sem arquivo alterado; troca de telefone terminou em `done`/`small`, só com a linha do telefone alterada e build com exit 0.
+- GitHub, issue #7 (pilar sem dados): comentário com as perguntas, nenhum PR aberto.
+- GitHub, issue #8 (telefone): PR #9 com uma linha alterada em `content/site.json`; `check` verde em 36 s, incluindo o `check:paths`.
+- Site publicado, depois do merge: `/contact` e o rodapé mostram o mesmo número do link de ligação.
+- **Não verificado:** pedido com imagem anexada no CI com o setup novo; `/agents` e `/permissions` numa sessão nova; qualquer coisa nas threads da nuvem.
+
 ## 30/12/2026 — Proteção da `main` (`chore/ai-dev-setup`)
 
 **O que foi feito.** Criado no GitHub o ruleset `main`: PR obrigatório com 0 aprovações, check `check` obrigatório, sem force push, sem exclusão da branch e sem exceções. Criado pela API, com autorização do dono, antes do push do setup.
