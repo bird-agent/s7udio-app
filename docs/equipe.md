@@ -95,12 +95,21 @@ O horário é sugestão: ajuste ao colar.
 Crie uma tarefa agendada neste projeto, nos dias úteis às 9h:
 1. PRs mergeados desde a última ronda: abra um único PR "docs: journal dos agentes",
    juntando no CHECKLIST.md e no JOURNAL.md as entradas escritas na descrição de cada PR.
+   Pule os que já têm entrada no JOURNAL.md; se não sobrar nenhum, não abra o PR.
 2. PRs com CI vermelho ou comentário meu: retome a thread.
 3. Se houver menos de 3 PRs esperando por mim, inicie até 2 tarefas R0/R1 abertas no
    CHECKLIST.md que tenham critérios. Não crie tarefa nova por conta própria.
 4. Resuma em até 5 linhas: pronto para revisar, travado e o que depende de mim. Se nada
    mudou, uma linha.
 ```
+
+Depois de criar, abra a tarefa agendada e confira:
+
+- **Conectores:** por padrão, a tarefa agendada pode incluir todos os conectores da conta (e-mail, agenda, notas). Retire os que aparecerem: a ronda só precisa do repositório.
+- **Ambiente:** o mesmo do projeto, com os domínios da seção 4.
+- **Primeiro teste:** **Run now** roda na hora, sem esperar o horário.
+
+Para parar a ronda, desligue a tarefa agendada. Detalhes em https://code.claude.com/docs/en/routines.
 
 ## 7. Métricas
 

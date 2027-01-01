@@ -12,14 +12,24 @@
 ## Onde estou
 
 - **Foco atual:** testar o trabalho dos agentes de IA. As tarefas do site servem para isso.
-- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, a equipe corrigiu um PR reprovado a partir do comentário do dono (#18) e parou para pedir autorização numa tarefa R2 (#20). Próximo passo: o dono decide sobre a ronda (etapa 4).
+- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, a equipe corrigiu um PR reprovado a partir do comentário do dono (#18) e parou para pedir autorização numa tarefa R2 (#20). Próximo passo: ligar a ronda (etapa 4), com a tarefa de `/contact` no tablet na fila.
 - **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. O conceito e a mensagem do site vão mudar; nenhuma página nova até o dono definir o novo conceito.
 - **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch` e testado com o setup novo. Próximo passo: definir a próxima fase.
 
 ## Modo equipe: entrada em operação
 
 - [~] **(humano)** Mergear o PR do setup (feito, PR #6). Falta: numa sessão nova na raiz do repo, conferir em `/agents` que aparecem `code-reviewer`, `planner` e `designer`, e em `/permissions` que o `deny` está lá.
-- [ ] **(humano)** Decidir se liga a ronda agendada (etapa 4, texto na seção 6 de `docs/equipe.md`). A condição, 3 PRs seguidos aceitos sem retrabalho, foi cumprida em 01/01/2027. Antes de ligar, pôr aqui ao menos uma tarefa R0/R1 com critérios: hoje não há nenhuma, e a ronda rodaria vazia.
+- [ ] **(humano)** Ligar a ronda agendada (etapa 4, texto na seção 6 de `docs/equipe.md`). A condição, 3 PRs seguidos aceitos sem retrabalho, foi cumprida em 01/01/2027.
+
+## Design e telas
+
+- [ ] **(R1)** Deixar o e-mail e o telefone dos cards de `/contact` em uma linha no tablet.
+  - DADO `/contact` em 768, 834, 900 e 1023 px de largura, QUANDO olho os cards, ENTÃO o e-mail e o telefone ficam em uma linha cada, dentro do card.
+  - DADO `/contact` em 360, 390, 767, 1024 e 1440 px, QUANDO comparo antes e depois, ENTÃO nada mudou no visual.
+  - DADO qualquer uma dessas larguras, QUANDO abro a página, ENTÃO não há rolagem horizontal.
+  - Medido no site em 01/01/2027: o e-mail ocupa duas linhas em 768, 834 e 900 px; o telefone, em 768 e 834 px. Os dois cabem em 1024 px.
+  - Só classes de estilo. Texto, e-mail e telefone não mudam.
+  - Arquivo: `app/contact/page.tsx`.
 
 ## Conteúdo do site
 
@@ -40,7 +50,7 @@
 ## Sugestões da equipe (o dono decide)
 
 - [ ] **(humano)** `/favicon.ico` responde 404. Próximo passo: definir o ícone do site.
-- [ ] **(humano)** Em `/contact`, o e-mail e o telefone dos cards ainda quebram em duas linhas em 768 px e abaixo de 360 px. Próximo passo: decidir se vale ajustar; se sim, vira tarefa R1.
+- [ ] **(humano)** Em `/contact`, o e-mail e o telefone dos cards ainda quebram em duas linhas abaixo de 360 px. Próximo passo: decidir se vale ajustar; se sim, vira tarefa R1.
 
 ## Carona no próximo PR
 

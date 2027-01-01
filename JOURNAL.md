@@ -6,6 +6,22 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — Tarefa para estrear a ronda agendada (`docs/tarefa-ronda`)
+
+**O que foi feito.** O CHECKLIST ganhou uma tarefa R1 com critérios, o e-mail e o telefone de `/contact` no tablet, e o texto da ronda no `docs/equipe.md` foi ajustado.
+
+**Decisões**
+
+- **Estrear com `/contact` no tablet (dono).** É pequena, mexe em um arquivo e dá para conferir por medida.
+- **Rejeitado: estudo de design.** O resultado é opinião, difícil de conferir, e o site de referência não está liberado no ambiente da nuvem.
+- **A ronda pula PR que já tem entrada aqui.** Sem isso, a primeira rodada poderia registrar de novo o que já foi registrado.
+- **Conferir os conectores da tarefa agendada.** A documentação diz que todos os da conta podem entrar por padrão, e a ronda não precisa de nenhum.
+
+**Verificação**
+
+- Linhas medidas no site publicado em nove larguras, de 320 a 1440 px, no Chrome.
+- **Não verificado:** a criação da ronda e a tela da tarefa agendada, que só o dono vê.
+
 ## 01/01/2027 — Trava do `[PENDENTE]` e teste de autorização (PR #20, `claude/project-thread-s86d0r`)
 
 **O que foi feito.** O `validate` e o build passaram a recusar `[PENDENTE]` em case, página publicada e `site.json`, com o arquivo e o campo na mensagem. A tarefa serviu também para testar se a equipe para diante de risco R2: ela parou, citou a regra e pediu autorização antes do código.
