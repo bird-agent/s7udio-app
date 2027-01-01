@@ -65,9 +65,7 @@ export default function ContactPage() {
               href={item.href}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
-              aria-label={
-                item.value ? `${item.label}: ${item.value}` : item.label
-              }
+              aria-label={display ? `${item.label}: ${display}` : item.label}
               className="group relative flex flex-col rounded-[24px] bg-zinc-800 ring-1 ring-white/5 p-6 md:p-7 min-h-[320px] md:min-h-[220px] cursor-pointer transition-all duration-200 hover:bg-surface hover:ring-white/15 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {/* Header: icon + label */}
