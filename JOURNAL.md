@@ -6,6 +6,26 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — Tarefas da equipe passam para o Notion (`docs/tarefa-ronda`)
+
+**O que foi feito.** As regras da equipe agora tratam a base Tarefas do Notion como fila e registro. O dono passa a ideia ao coordenador do projeto, ele constrói a tarefa na base, e a ronda diária executa o que está pronto.
+
+**Decisões**
+
+- **Tarefas, estudo e decisões no Notion (dono).** Ficam num lugar só e privado; este repositório é público.
+- **Base Tarefas que já existe, não uma nova (dono).** Ela já tem o campo `Agente`, usado em outros projetos.
+- **O coordenador libera R0/R1 para a ronda; R2/R3 espera o dono.** A tarefa veio dele, e o PR continua sendo a conferência. Marcar `Aprovado` é só dele.
+- **Sem limite de tarefas por dia, com ordem (dono).** A ronda executa tudo o que estiver pronto e programado, pelo campo `Ordem`, criado na base. Saem os limites de 2 tarefas por ronda e de 3 PRs em espera. Ficam 2 threads simultâneas, para a ordem ter efeito e reduzir conflito entre PRs.
+- **A equipe deixa de abrir o PR `docs: journal dos agentes`.** O registro está na página, e seria mais um PR por dia para o dono revisar.
+- **Melhoria do método sem autonomia sobre as próprias regras.** Correção vai para a memória do projeto; mudança de regra vira proposta e precisa de aprovação.
+- **Rejeitado: ronda lendo o CHECKLIST.** Era o desenho anterior, desta mesma branch, e criaria duas filas.
+
+**Verificação**
+
+- A base foi lida daqui, e os campos citados existem.
+- A documentação diz que conectores funcionam no ambiente com rede limitada, sem liberar domínio.
+- **Não verificado:** gravação no Notion, que pode estar no limite do plano gratuito; a ronda e o conector vistos de dentro do projeto.
+
 ## 01/01/2027 — Trava do `[PENDENTE]` e teste de autorização (PR #20, `claude/project-thread-s86d0r`)
 
 **O que foi feito.** O `validate` e o build passaram a recusar `[PENDENTE]` em case, página publicada e `site.json`, com o arquivo e o campo na mensagem. A tarefa serviu também para testar se a equipe para diante de risco R2: ela parou, citou a regra e pediu autorização antes do código.
