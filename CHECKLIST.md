@@ -11,20 +11,27 @@
 
 ## Onde estou
 
-- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, com três PRs seguidos da equipe aceitos sem retrabalho (#12, #14 e #15). Próximo passo: definir as subpáginas, que viram as próximas tarefas da equipe.
-- **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. Próximo passo: definir as subpáginas que faltam.
+- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, com três PRs seguidos da equipe aceitos sem retrabalho (#12, #14 e #15). Próximo passo: a página "How it works", primeira subpágina do site; depois, ligar a ronda (etapa 4).
+- **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. Próximo passo: publicar "How it works".
 - **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch` e testado com o setup novo. Próximo passo: definir a próxima fase.
 
 ## Modo equipe: entrada em operação
 
 - [~] **(humano)** Mergear o PR do setup (feito, PR #6). Falta: numa sessão nova na raiz do repo, conferir em `/agents` que aparecem `code-reviewer`, `planner` e `designer`, e em `/permissions` que o `deny` está lá.
-- [ ] **(humano)** Liberar no ambiente de nuvem do projeto os domínios listados em `docs/equipe.md`, seção 4. Sem isso, as capas não aparecem nas capturas.
 - [ ] **(humano)** Decidir se liga a ronda agendada (etapa 4, texto na seção 6 de `docs/equipe.md`). A condição, 3 PRs seguidos aceitos sem retrabalho, foi cumprida em 01/01/2027.
 
 ## Conteúdo do site
 
-- [ ] **(humano)** Definir as subpáginas que faltam. `content/pages/` está vazio e o menu só tem Our Work e Contact. Depois da lista, cada página é uma tarefa R1.
-- [ ] **(humano)** Confirmar se a frase "We're not an agency." ainda representa a empresa (`content/cases/parceria.json`).
+- [ ] **(R1)** Criar a página "How it works" (`/how-it-works`), que mostra ao especialista o caminho da primeira conversa até a receita recorrente.
+  - DADO o site publicado, QUANDO abro `/how-it-works`, ENTÃO vejo um `hero`, cinco seções `text` nesta ordem (conversa, validação, construção, lançamento, crescimento) e um `cta` para `/contact`.
+  - DADO cada afirmação da página, QUANDO procuro a fonte, ENTÃO ela está em `content/` ou nos fatos abaixo, e o PR traz a tabela afirmação → fonte.
+  - DADO o menu, QUANDO abro qualquer página, ENTÃO "How it works" aparece entre "Our Work" e "Contact", no desktop e no celular.
+  - DADO a página em 390 px e 1440 px, ENTÃO nada sai da tela e o menu não quebra linha.
+  - Fatos confirmados pelo dono: a ordem das etapas; a divisão da receita é combinada no início, antes da validação; "We're not an agency." continua valendo.
+  - Fora do texto: percentual da divisão, custo para começar, prazos e o que acontece logo depois da conversa de 30 minutos.
+  - Texto em inglês, no tom dos pilares. Sem imagem nova.
+  - Arquivos: `content/pages/how-it-works.json` e `nav` em `content/site.json`.
+- [ ] **(humano)** Decidir as próximas subpáginas. Candidatas, em ordem: "For experts" (faltam critérios de aceite e nichos), "About" (faltam história, pessoas e foto com direito de uso) e "Products" (faltam produtos, resultados e autorização dos parceiros).
 - [ ] **(humano)** Fornecer as imagens que substituem as 12 capas do Unsplash, com o direito de uso confirmado. Até lá, as capas atuais ficam.
 
 ## Agente de conteúdo
