@@ -105,6 +105,17 @@ function collectRefs(site: Site | null, cases: Case[], pages: Page[]) {
   return { images, links };
 }
 
+// Marks a fact the owner has not provided yet: [PENDENTE], or with a note, [PENDENTE: price].
+// Allowed in hidden drafts only.
+const PLACEHOLDER = /\[\s*PENDENTE\b[^\]]*\]/i;
+
+/** Returns the path of every text that still has the placeholder (e.g. "sections.0.title"). */
+function findPlaceholders(value: unknown, where = ""): string[] {
+  if (typeof value === "string") return PLACEHOLDER.test(value) ? [where] : [];
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([key, v]) => findPlaceholders(v, where ? `${where}.${key}` : key));
+}
+
 export function loadContent(): Loaded {
   const errors: ContentError[] = [];
 
@@ -135,6 +146,20 @@ export function loadContent(): Loaded {
   const visiblePages = pages.filter((p) => !p.hidden);
   if (cases.length > 0 && visibleCases.length === 0) {
     errors.push({ file: "content/cases", message: "at least one case must be visible (hidden: false)" });
+  }
+
+  // Published content can't have [PENDENTE]. site.json has no "hidden": it is always published.
+  for (const where of findPlaceholders(site)) {
+    errors.push({ file: "content/site.json", message: `${where}: contains [PENDENTE]; site.json is always published` });
+  }
+  const published = [
+    ...visibleCases.map((c) => ({ file: `content/cases/${c.slug}.json`, data: c })),
+    ...visiblePages.map((p) => ({ file: `content/pages/${p.slug}.json`, data: p })),
+  ];
+  for (const { file, data } of published) {
+    for (const where of findPlaceholders(data)) {
+      errors.push({ file, message: `${where}: contains [PENDENTE]; fill in the fact or set "hidden": true` });
+    }
   }
 
   // Cross-checks: local images must exist, internal links must point to a published route.
