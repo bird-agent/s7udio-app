@@ -6,6 +6,22 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — Ambiente com rede e primeira subpágina definida (`docs/tarefa-how-it-works`)
+
+**O que foi feito.** O dono criou e selecionou um ambiente de nuvem com os domínios do site. A equipe propôs quatro subpáginas, e a primeira, "How it works", virou tarefa com critérios no CHECKLIST.
+
+**Decisões**
+
+- **Começar por "How it works".** É a que mais aproveita os textos do site e a única que não depende de fato novo.
+- **Ronda agendada só depois dessa página.** A condição já foi cumprida, mas sem tarefa com critérios no CHECKLIST ela rodaria vazia.
+- **O dono confirmou:** a ordem das etapas, a divisão da receita combinada no início (já publicada em `mrr.json`) e a frase "We're not an agency.".
+- **Ficam fora da página:** percentual da divisão, custo para começar e prazos. Viram compromisso público, e o site não cita nenhum deles.
+
+**Verificação**
+
+- Captura de `/work` anexada pela equipe, vista pelo dono: as capas aparecem. Fonte, build e zero vulnerabilidades são relato da thread.
+- Os textos citados na proposta para "How it works" foram conferidos em `content/`.
+
 ## 01/01/2027 — Etapas 2 e 3 do modo equipe passaram (`claude/project-thread-ezwgz1`)
 
 **O que foi feito.** As entradas dos PRs #12, #14 e #15 foram juntadas aqui, logo abaixo, e os itens que eles entregaram saíram do CHECKLIST.

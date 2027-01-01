@@ -21,7 +21,7 @@ No GitHub, em **Settings → Rules → Rulesets → New branch ruleset** (os nom
    - **Require status checks to pass**, com o check **`check`** (job do workflow `check-content`)
    - **Block force pushes**
 
-**Por que 0 aprovações.** A hipótese é que as threads usam o acesso do próprio dono ao GitHub e os PRs saem em nome dele; a documentação não diz, e o item 4 da primeira mensagem confirma. Se for assim, o GitHub não deixa o autor aprovar o próprio PR, e exigir 1 aprovação travaria todos os merges enquanto o repo tiver um colaborador só. Consequência: "nunca faça merge" é instrução, não trava. Se os PRs saírem em nome de um app, ou quando entrar outra pessoa no repo, subir para 1.
+**Por que 0 aprovações.** Os PRs das threads saem em nome do dono (confirmado no PR #12). O GitHub não deixa o autor aprovar o próprio PR, então exigir 1 aprovação travaria todos os merges enquanto o repo tiver um colaborador só. Consequência: "nunca faça merge" é instrução, não trava. Se os PRs passarem a sair em nome de um app, ou quando entrar outra pessoa no repo, subir para 1.
 
 Segredo de produção nunca entra no ambiente de nuvem do projeto. O app do Claude no GitHub é instalado só neste repositório.
 
@@ -71,7 +71,7 @@ Abra uma thread que só leia o repositório, sem alterar nenhum arquivo, e me re
 O que fazer com as respostas:
 
 - **Item 3 falhou:** o conserto vai no ambiente de nuvem do projeto (script de preparação e domínios liberados), não no repositório.
-- **Domínios que o site precisa** para as capturas saírem fiéis: `images.unsplash.com` (capas), `fonts.googleapis.com` e `fonts.gstatic.com` (fonte). Ficam em Configurações do projeto → Ambiente, com acesso de rede Limited.
+- **Domínios que o site precisa** para as capturas saírem fiéis: `images.unsplash.com` (capas), `fonts.googleapis.com` e `fonts.gstatic.com` (fonte). Ficam em Configurações do projeto → Ambiente, com acesso de rede Limited. O ambiente precisa estar selecionado no projeto: só criar não basta, e ele vale para threads novas.
 - **Item 5:** respondido em 01/01/2027. A regra está em "Capturas", no `agentes.md`.
 - O que vier errado vira regra no `agentes.md`.
 
@@ -85,7 +85,7 @@ Avance só quando a etapa anterior passar:
 4. **Ronda agendada:** ligada depois de 3 PRs seguidos aceitos sem retrabalho.
 5. **Mais threads:** só se a fila de revisão ficar abaixo de um dia.
 
-## 6. Ronda agendada (só depois da etapa 4)
+## 6. Ronda agendada (etapa 4, só depois da etapa 3)
 
 O horário é sugestão: ajuste ao colar.
 

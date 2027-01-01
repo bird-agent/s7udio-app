@@ -19,6 +19,7 @@ Os itens anteriores a 28/12/2026 não vieram de um CHECKLIST: foram reconstruíd
 - [x] **(humano)** Rodar a primeira mensagem (prova do ambiente) e registrar as respostas no JOURNAL. (01/01/2027)
 - [x] Definir como as capturas chegam ao PR, com a resposta da primeira mensagem. Até lá, nenhuma captura é commitada no repo. (01/01/2027)
 - [x] Uma tarefa pequena pela equipe; depois duas em paralelo. Ronda agendada só depois de 3 PRs seguidos aceitos sem retrabalho. (PRs #12, #14 e #15, 01/01/2027)
+- [x] **(humano)** Liberar no ambiente de nuvem do projeto os domínios listados em `docs/equipe.md`, seção 4. Sem isso, as capas não aparecem nas capturas. (01/01/2027)
 
 ## Conteúdo do site
 
@@ -26,6 +27,7 @@ Os itens anteriores a 28/12/2026 não vieram de um CHECKLIST: foram reconstruíd
   - DADO o site publicado, QUANDO abro `/contact` e o rodapé, ENTÃO o telefone exibido tem exatamente os dígitos do `phone.href`.
   - Arquivo: `content/site.json`, só o campo `phone.display`.
   - Entregue pelo agente de conteúdo no PR #9, 01/01/2027.
+- [x] **(humano)** Confirmar se a frase "We're not an agency." ainda representa a empresa (`content/cases/parceria.json`). (confirmado pelo dono em 01/01/2027: continua valendo)
 
 ## Travas e qualidade
 
