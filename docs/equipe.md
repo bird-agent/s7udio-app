@@ -47,11 +47,12 @@ Este projeto cuida do site institucional do S7UDIO, no repositório bird-agent/s
   se não houver, crie um. Estude o código, escreva critérios, risco e plano, e me faça na
   conversa só as perguntas que mudam o resultado. Minhas respostas vão para a página.
   Sem pergunta aberta: R0/R1 recebe Agente = Iniciar, e R2/R3, Plano para aprovar.
+  Proponha a Data de execução e a Ordem do dia, e me mostre como ficou a fila.
   A ronda diária executa. Só comece na hora se eu pedir "agora".
 - Quando eu corrigir algo, guarde na memória do projeto.
 - Uma tarefa por thread, uma branch a partir da main (nunca com prefixo content/), um PR.
 - Coordenador: não implemente. Confira risco, critérios e arquivos em comum antes de
-  abrir threads. No máximo 2 ao mesmo tempo; com 3 PRs esperando por mim, pare.
+  abrir threads. Até 2 ao mesmo tempo, na ordem da fila, sem limite por dia.
 - Antes de concluir, rode npm run build e cole o resumo da saída real no PR.
 - Tarefa com tela: capturas em 390 px e 1440 px, pela receita do xp-cycle.
 - Se faltar acesso, segredo ou informação, diga exatamente o que falta. Não simule.
@@ -110,11 +111,13 @@ o agendamento, sem começar nenhuma tarefa agora. Siga .claude/rules/agentes.md,
 3. Card em "Em execução" sem thread ativa: retome, ou marque Falhou com o motivo.
 4. Estude os cards com Agente vazio: complete critérios, risco e plano, e escreva as
    perguntas que faltam. Leia meus comentários novos e leve cada resposta para Decisões.
-5. Com menos de 3 PRs esperando por mim, inicie até 2 cards em Iniciar ou Aprovado, com
-   Data de execução até hoje. Escolha por: prazo do cliente, o que destrava outra tarefa,
-   data mais antiga. Não abra juntos dois que tocam o mesmo arquivo.
-6. Resuma em até 6 linhas: iniciado e por quê, pronto para revisar, travado, perguntas
-   para mim e melhoria de método proposta. Sem novidade, uma linha.
+5. Monte a fila do dia: todos os cards em Iniciar ou Aprovado com Data de execução até
+   hoje, pelo campo Ordem. Sem número vem depois: prazo do cliente, o que destrava outra
+   tarefa, data mais antiga. Mostre a fila antes de começar.
+6. Execute a fila inteira, nessa ordem, até 2 ao mesmo tempo. Terminou uma, comece a
+   próxima. Mesmo arquivo: uma depois da outra. Depende de PR não mergeado: pule e avise.
+7. No fim da fila, resuma: o que foi feito, os PRs na ordem em que devo mergear, o que
+   travou, perguntas para mim e melhoria de método proposta. Sem novidade, uma linha.
 ```
 
 Depois de criar, abra a tarefa agendada e confira:

@@ -15,6 +15,7 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 - **Tarefas, estudo e decisões no Notion (dono).** Ficam num lugar só e privado; este repositório é público.
 - **Base Tarefas que já existe, não uma nova (dono).** Ela já tem o campo `Agente`, usado em outros projetos.
 - **O coordenador libera R0/R1 para a ronda; R2/R3 espera o dono.** A tarefa veio dele, e o PR continua sendo a conferência. Marcar `Aprovado` é só dele.
+- **Sem limite de tarefas por dia, com ordem (dono).** A ronda executa tudo o que estiver pronto e programado, pelo campo `Ordem`, criado na base. Saem os limites de 2 tarefas por ronda e de 3 PRs em espera. Ficam 2 threads simultâneas, para a ordem ter efeito e reduzir conflito entre PRs.
 - **A equipe deixa de abrir o PR `docs: journal dos agentes`.** O registro está na página, e seria mais um PR por dia para o dono revisar.
 - **Melhoria do método sem autonomia sobre as próprias regras.** Correção vai para a memória do projeto; mudança de regra vira proposta e precisa de aprovação.
 - **Rejeitado: ronda lendo o CHECKLIST.** Era o desenho anterior, desta mesma branch, e criaria duas filas.
