@@ -11,8 +11,9 @@
 
 ## Onde estou
 
-- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, com três PRs seguidos da equipe aceitos sem retrabalho (#12, #14 e #15). Próximo passo: a página "How it works", primeira subpágina do site; depois, ligar a ronda (etapa 4).
-- **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. Próximo passo: publicar "How it works".
+- **Foco atual:** testar o trabalho dos agentes de IA. As tarefas do site servem para isso.
+- **Modo equipe:** etapas 1, 2 e 3 de `docs/equipe.md` passaram, e a equipe corrigiu um PR reprovado a partir do comentário do dono (#18). Próximo passo: o dono decide sobre a ronda (etapa 4).
+- **Conteúdo do site:** 12 pilares publicados, nenhuma subpágina. O conceito e a mensagem do site vão mudar; nenhuma página nova até o dono definir o novo conceito.
 - **Agente de conteúdo:** fases 1 e 2 entregues, rodando por `workflow_dispatch` e testado com o setup novo. Próximo passo: definir a próxima fase.
 
 ## Modo equipe: entrada em operação
@@ -22,16 +23,8 @@
 
 ## Conteúdo do site
 
-- [ ] **(R1)** Criar a página "How it works" (`/how-it-works`), que mostra ao especialista o caminho da primeira conversa até a receita recorrente.
-  - DADO o site publicado, QUANDO abro `/how-it-works`, ENTÃO vejo um `hero`, cinco seções `text` nesta ordem (conversa, validação, construção, lançamento, crescimento) e um `cta` para `/contact`.
-  - DADO cada afirmação da página, QUANDO procuro a fonte, ENTÃO ela está em `content/` ou nos fatos abaixo, e o PR traz a tabela afirmação → fonte.
-  - DADO o menu, QUANDO abro qualquer página, ENTÃO "How it works" aparece entre "Our Work" e "Contact", no desktop e no celular.
-  - DADO a página em 390 px e 1440 px, ENTÃO nada sai da tela e o menu não quebra linha.
-  - Fatos confirmados pelo dono: a ordem das etapas; a divisão da receita é combinada no início, antes da validação; "We're not an agency." continua valendo.
-  - Fora do texto: percentual da divisão, custo para começar, prazos e o que acontece logo depois da conversa de 30 minutos.
-  - Texto em inglês, no tom dos pilares. Sem imagem nova.
-  - Arquivos: `content/pages/how-it-works.json` e `nav` em `content/site.json`.
-- [ ] **(humano)** Decidir as próximas subpáginas. Candidatas, em ordem: "For experts" (faltam critérios de aceite e nichos), "About" (faltam história, pessoas e foto com direito de uso) e "Products" (faltam produtos, resultados e autorização dos parceiros).
+- [ ] **(humano)** Definir o novo conceito e a mensagem do site. As subpáginas ("How it works", "For experts", "About" e "Products") só voltam à pauta depois disso. O texto de "How it works" está guardado no PR #18, fechado sem merge.
+- [ ] **(humano)** Estudar o design, com https://www.makemore.co/our-work como referência. Próximo passo: decidir se o estudo vira uma tarefa de pesquisa da equipe, sem código.
 - [ ] **(humano)** Fornecer as imagens que substituem as 12 capas do Unsplash, com o direito de uso confirmado. Até lá, as capas atuais ficam.
 
 ## Agente de conteúdo
@@ -71,3 +64,5 @@
 
 - Captura de 390 px precisa de moldura: o Chrome headless não renderiza abaixo de 500 px. Receita em `.claude/skills/xp-cycle/SKILL.md`.
 - Página ou case escondido dá 404 também no preview. Roteiro de revisão no mesmo arquivo.
+- O menu tem só "Our Work" e "Contact". Link novo no menu depende de pedido explícito do dono, e não entra em critério de tarefa sem ele.
+- Com três links, a pílula do menu quebra a linha de 768 px até cerca de 970 px (medido pela equipe no PR #18).
