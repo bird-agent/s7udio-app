@@ -51,6 +51,8 @@ Este projeto cuida do site institucional do S7UDIO, no repositório bird-agent/s
 - Nunca faça merge nem force push.
 ```
 
+**Antes de enviar um pedido, confira se há um computador conectado.** O nome dele aparece acima da caixa de resposta da conversa. Se aparecer, toque nele e em "Desconectar": a equipe trabalha na nuvem e não precisa dos arquivos da sua máquina.
+
 ## 4. Primeira mensagem (prova do ambiente, sem mudar nada)
 
 ```text

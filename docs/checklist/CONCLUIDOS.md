@@ -37,6 +37,7 @@ Os itens anteriores a 28/12/2026 não vieram de um CHECKLIST: foram reconstruíd
   - DADO a página em 390 px e 1440 px, QUANDO comparo antes e depois, ENTÃO nada mudou no visual.
   - Arquivo: `app/contact/page.tsx`.
   - Entregue no PR #12, 01/01/2027.
+- [x] **(R2)** Fazer o `npm run validate` recusar `[PENDENTE]` em conteúdo publicado. Hoje a regra "página com `[PENDENTE]` fica escondida" é instrução e conferência do revisor, sem trava. (PR #20, 01/01/2027)
 
 ## Dívidas arquiteturais conhecidas
 

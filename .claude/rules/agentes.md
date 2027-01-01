@@ -78,8 +78,8 @@ Em conflito com uma skill ou com o restante do `CLAUDE.md`, vale este arquivo.
 
 Escondido dá 404 no site local e no preview. Para o humano revisar:
 
-1. Tire o `hidden` só na cópia local e capture em 390 px e 1440 px.
-2. Restaure `hidden: true` antes do commit.
+1. Tire o `hidden` só na cópia local e capture em 390 px e 1440 px. Se houver `[PENDENTE]`, troque também cada marcador por "(to be confirmed)": sem o `hidden`, o build recusa o marcador.
+2. Restaure `hidden: true` e cada `[PENDENTE]` antes do commit, e confira no `git diff` que os dois voltaram.
 3. Capturas no PR, com a nota de que o preview dá 404 de propósito.
 4. Confira que este comando sai vazio:
 
