@@ -6,6 +6,66 @@ Uma entry por entrega: data, branch, o que foi feito, decisões com o porquê e 
 
 ---
 
+## 01/01/2027 — Etapas 2 e 3 do modo equipe passaram (`claude/project-thread-ezwgz1`)
+
+**O que foi feito.** As entradas dos PRs #12, #14 e #15 foram juntadas aqui, logo abaixo, e os itens que eles entregaram saíram do CHECKLIST.
+
+**Resultado das etapas de `docs/equipe.md`**
+
+- **Etapa 2, uma tarefa pequena:** passou com o PR #12, que veio com plano, decisões assumidas, evidência e `REVISAO: APROVADA`.
+- **Etapa 3, duas em paralelo:** passou com os PRs #14 e #15, que não tocaram em nenhum arquivo em comum.
+- **Três PRs seguidos da equipe aceitos sem retrabalho.** É a condição da etapa 4, a ronda agendada. Ligar a ronda continua sendo decisão do dono.
+
+**Verificação**
+
+- No GitHub, os três PRs têm um único commit, nenhum pedido de mudança, `check` verde e merge feito. O PR #13, que entrou entre eles, não é da equipe.
+- **Não verificado:** capturas com as capas do site. A rede do ambiente ainda bloqueia `images.unsplash.com`, e o item continua aberto no CHECKLIST.
+
+## 01/01/2027 — E-mail e telefone em uma linha em `/contact` no celular (PR #15, `claude/project-thread-eioy9f`)
+
+**O que foi feito.** Nos cards de `/contact`, o e-mail e o telefone não quebram mais de 360 a 767 px. Só classes em `app/contact/page.tsx`.
+
+**Decisões**
+
+- **Manter duas colunas,** com margem lateral de 16 px e valor em 13 px (12 px abaixo de 390 px). O designer escolheu por ser a menor mudança que atende ao pedido.
+- **Rejeitado: uma coluna no celular,** porque muda o layout inteiro.
+- **Rejeitado: `nowrap` em qualquer largura,** porque o e-mail sairia do card em 320 e 768 px.
+
+**Limite conhecido.** Em 360 px sobra só 1,3 px até a margem interna do card. Um e-mail mais longo em `content/site.json` pode sair do card, e nenhuma checagem avisa.
+
+**Verificação**
+
+- Build verde com 17 páginas, medidas em dez larguras, 1440 px idêntico pixel a pixel, designer e code-reviewer aprovaram.
+- **Não verificado:** aparelho real, Safari e Firefox; texto ampliado e fonte substituta; toque e foco por teclado no celular.
+
+## 01/01/2027 — Componente `LogoM` removido (PR #14, `claude/project-thread-urh7ue`)
+
+**O que foi feito.** Removido o componente `LogoM`, um desenho antigo do logo que nada importava, e a linha dele no README. Antes de apagar, a thread conferiu que não havia importação direta, dinâmica nem por arquivo de índice.
+
+**Decisões**
+
+- **O `tsconfig.tsbuildinfo` ainda cita o arquivo e não foi alterado,** porque é cache gerado e a decisão de deixar de versioná-lo continua aberta.
+
+**Verificação**
+
+- Busca por "LogoM" vazia em `app`, `components`, `lib` e `README.md`; build com 17 páginas antes e depois; `code-reviewer` aprovou.
+- **Não verificado:** ninguém abriu o site no navegador. Que o visual não muda é conclusão da ausência de importações e do build.
+
+## 01/01/2027 — Leitor de tela em `/contact`, primeira tarefa da equipe (PR #12, `claude/project-thread-47lj77`)
+
+**O que foi feito.** O nome acessível dos cards passou a incluir a dica visível.
+
+**Decisões**
+
+- **Reaproveitar o texto que o card já mostra,** no formato "nome: texto" que já existia.
+- **Rejeitado: remover o `aria-label`,** porque mudaria o nome dos cards sem dica.
+- **Rejeitado: `aria-describedby`,** porque cria uma descrição, e o critério pede o nome.
+
+**Verificação**
+
+- Build verde, nomes lidos na árvore de acessibilidade do Chrome, capturas de antes e depois sem diferença de pixel, `REVISAO: APROVADA` na primeira rodada.
+- **Não verificado:** leitor de tela real; Safari e Firefox; hover, foco por teclado e clique.
+
 ## 01/01/2027 — Atualização de segurança do Next e do sharp (`chore/atualiza-next`)
 
 **O que foi feito.** Next 16.2.5 → 16.5.3, sharp 0.34.5 → 0.35.6, postcss 8.5.14 → 8.5.35 e dependências indiretas, pelo `npm audit fix`. O `npm audit` foi de 9 alertas (1 pacote crítico) para zero. Os alertas apareceram na prova do ambiente da equipe.
